@@ -106,11 +106,11 @@ a.hm-crest:hover { box-shadow: 0 0 0 2px var(--lk-accent), 0 6px 14px -6px rgb(0
 @container sb (max-width: 44rem) { .hm-star { align-items: center; gap: .6rem; } .hm-star img { width: 60px; height: 56px; } }
 
 .hm-feature figcaption { display: grid; align-content: start; gap: .75rem; }
-/* Room for the longest facts, more once games have started, so choosing a game doesn't move the page below. */
+/* Room for the longest facts. A started game has more of them, and once one has been shown the room stays, so going back and forth doesn't move the page below. */
 @container sb (min-width: 62rem) { .hm-feature figcaption { min-height: 15.5rem; } .hm-feature[data-room] figcaption { min-height: 24rem; } }
 .hm-periods { font-size: .9375rem; } .hm-periods :is(td, th) { min-width: 2.1rem; padding: .2rem .4rem; text-align: center; font-weight: 400; } .hm-periods thead { color: var(--lk-text-muted); } .hm-periods tbody th { padding-left: 0; text-align: left; font-weight: 600; } .hm-periods tbody tr + tr { border-top: 1px solid var(--lk-line); } .hm-periods [data-now] { color: var(--sb-plate); font-weight: 600; }
-.hm-lines { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; font-size: .9375rem; } .hm-periods abbr { text-decoration: none; } .hm-lines b, .hm-pair b { font-weight: 600; } .hm-lines:empty { display: none; }
-.hm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; font-size: .9375rem; } .hm-pair p { display: grid; align-content: start; }
+.hm-lines { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; font-size: .9375rem; } .hm-periods abbr { text-decoration: none; } .hm-lines b, .hm-both b { font-weight: 600; } .hm-lines:empty { display: none; }
+.hm-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; font-size: .9375rem; } .hm-both p { display: grid; align-content: start; }
 .hm-shots { display: grid; gap: .35rem; } .hm-shots p { display: flex; justify-content: space-between; } .hm-shots b { font-weight: 600; } .hm-shots div { display: flex; gap: 3px; height: 8px; } .hm-shots i { flex-basis: 0; background: var(--lk-accent); border-radius: 2px; } .hm-shots i + i { background: color-mix(in srgb, var(--lk-accent) 38%, var(--lk-surface)); }
 .hm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem 1.5rem; } .hm-facts dt { color: var(--lk-text-muted); font-size: .875rem; } .hm-facts dd { font-weight: 500; }
 

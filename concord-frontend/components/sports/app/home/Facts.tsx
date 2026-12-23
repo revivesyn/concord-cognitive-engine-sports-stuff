@@ -81,7 +81,7 @@ function Hockey({ event: e }: { event: HockeyEvent }) {
           <div aria-hidden><i style={{ flexGrow: shots.away }} /><i style={{ flexGrow: shots.home }} /></div>
         </div>
       )}
-      {(goalies?.away || goalies?.home) && <div className="hm-pair">{(['away', 'home'] as const).map((k) => { const g = goalies[k]; return <p key={k}>{g && <><b>{g.name}</b><span className="sb-muted">{ROLE[g.role]}{g.line && `, ${g.line}`}</span></>}</p>; })}</div>}
+      {(goalies?.away || goalies?.home) && <div className="hm-both">{(['away', 'home'] as const).map((k) => { const g = goalies[k]; return <p key={k}>{g && <><b>{g.name}</b><span className="sb-muted">{ROLE[g.role]}{g.line && `, ${g.line}`}</span></>}</p>; })}</div>}
     </>
   );
 }
@@ -96,7 +96,7 @@ function Soccer({ event: e }: { event: SoccerEvent }) {
       {d.shootout && <li className="sb-muted">{d.shootout[k]} in the shootout</li>}
     </ul>
   );
-  return <div className="hm-pair">{sidesOf(e).map(side)}</div>;
+  return <div className="hm-both">{sidesOf(e).map(side)}</div>;
 }
 
 function Tennis({ event: e }: { event: TennisEvent }) {

@@ -93,15 +93,17 @@ function Order({ data }: { data: AllScoresResult }) {
   const id = (e: SportEvent) => `${e.league}-${e.id}`;
   const [picked, setPicked] = useState<string | null>(null);
   const shown = events.find((e) => id(e) === picked) || events[0];
+  const [room, setRoom] = useState(false);
+  const pick = (e: SportEvent) => { setPicked(id(e)); if (started(e)) setRoom(true); };
   // The other games' pictures come after the first one, so they never hold it up.
   const sports = [...new Set(events.map((e) => e.sport))].join();
   useEffect(() => { const t = setTimeout(() => fetchGear(events), 1200); return () => clearTimeout(t); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sports]);
   return (
     <div className="hm-on">
-      <Feature event={shown} room={events.some(started)} />
+      <Feature event={shown} room={room || started(shown)} />
       <div className="min-w-0">
-        <ol className="hm-order">{events.map((e) => <Line key={id(e)} event={e} on={e === shown} mine={mine(e)} onPick={() => setPicked(id(e))} />)}</ol>
+        <ol className="hm-order">{events.map((e) => <Line key={id(e)} event={e} on={e === shown} mine={mine(e)} onPick={() => pick(e)} />)}</ol>
         {total > events.length && <Link href="/lenses/sports?view=scores" className="sb-open">All {total} games today</Link>}
       </div>
     </div>

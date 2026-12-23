@@ -277,6 +277,22 @@ describe('sports home', () => {
     expect(second).toHaveAttribute('data-on');
   });
 
+  it('leaves no empty room under a game that has not started, and keeps the room once a started one is shown', async () => {
+    h.auth = { isAuthenticated: false, isLoading: false };
+    replies['sport-catalog'] = () => ok(now);
+    const [a, b] = board('nba-board-final', 'nba').events;
+    replies['all-scores'] = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [], groups: [{ sport: 'basketball', league: 'nba', leagueName: 'NBA', events: [{ ...a, state: 'scheduled' }, b] }] });
+    const { container } = show(<SportsHome />);
+    const links = within(await screen.findByRole('region', { name: 'Tuesday, December 22' })).getAllByRole('listitem').map((li) => li.querySelector('a')!);
+    const point = (el: Element) => { const e = new MouseEvent('pointerover', { bubbles: true }); Object.defineProperty(e, 'pointerType', { value: 'mouse' }); fireEvent(el, e); };
+    const feature = () => container.querySelector('.hm-feature')!;
+    expect(feature()).not.toHaveAttribute('data-room');
+    point(links[1]);
+    expect(feature()).toHaveAttribute('data-room');
+    point(links[0]);
+    expect(feature()).toHaveAttribute('data-room');
+  });
+
   it('asks who you follow until you follow someone', async () => {
     replies['sport-catalog'] = () => ok(now);
     show(<SportsHome />);
