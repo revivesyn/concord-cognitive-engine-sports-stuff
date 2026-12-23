@@ -97,6 +97,16 @@ describe("the football board", () => {
     assert.deepEqual([s.possession, s.down, s.toGo, s.spot, s.timeouts], ["home", null, null, null, null]);
   });
 
+  it("timeouts are left out after halftime, when ESPN stops counting them correctly", async () => {
+    for (const [period, want] of [[1, { away: 3, home: 3 }], [2, { away: 3, home: 3 }], [3, null], [4, null], [5, null]]) {
+      clearEspnCache(); clearExternalFetchCache();
+      const raw = fx("ncaaf-board-live");
+      raw.events[0].status.period = period;
+      const s = game(await liveBoard(raw), LIVE).detail.situation;
+      assert.deepEqual([s.timeouts, s.down], [want, "3rd & Goal"], `period ${period}`);
+    }
+  });
+
   it("betting lines never leave the server", async () => {
     const raw = fx("ncaaf-board-live");
     const { details, overUnder } = raw.events[1].competitions[0].odds[0];

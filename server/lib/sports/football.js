@@ -41,8 +41,11 @@ export function ballSpot(text, event) {
   return of ? { side: of.side, yard } : null;
 }
 
-function situation(s, event, possession) {
+function situation(s, event, possession, period) {
   const down = num(s.down);
+  // Each half starts with three, but ESPN carries the first half's count on: a
+  // college team with one left in the fourth quarter was sent as 0.
+  const counted = period >= 1 && period <= 2 && num(s.awayTimeouts) != null && num(s.homeTimeouts) != null;
   const playing = down >= 1 && down <= 4;
   const out = {
     possession,
@@ -51,7 +54,7 @@ function situation(s, event, possession) {
     spotText: s.possessionText || null,
     spot: ballSpot(s.possessionText, event),
     redZone: s.isRedZone === true || (num(s.yardsToEndzone) != null && num(s.yardsToEndzone) > 0 && num(s.yardsToEndzone) <= 20),
-    timeouts: num(s.awayTimeouts) == null || num(s.homeTimeouts) == null ? null : { away: num(s.awayTimeouts), home: num(s.homeTimeouts) },
+    timeouts: counted ? { away: num(s.awayTimeouts), home: num(s.homeTimeouts) } : null,
     lastPlay: s.lastPlay?.text || null,
   };
   return out.possession || out.down || out.lastPlay || out.timeouts ? out : null;
@@ -66,7 +69,7 @@ export function boardDetail(e, event, league) {
   return {
     ...periodScores(e, league),
     leaders: leaders(e, event),
-    situation: s && inPlay(e, event) ? situation(s, event, has) : null,
+    situation: s && inPlay(e, event) ? situation(s, event, has, num(e.status?.period)) : null,
   };
 }
 
