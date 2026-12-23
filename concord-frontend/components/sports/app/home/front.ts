@@ -2,7 +2,6 @@
 
 import { lensCall } from '@/lib/lens-kit/api';
 import { matchName, startLabel } from '../shared/game-parts';
-import { apart } from '../shared/teamColor';
 import { dayName, viewerZone } from '../shared/time';
 import { useLiveBoard } from '../shared/useLiveBoard';
 import { SPORT_INFO } from '../sports/leagues';
@@ -72,12 +71,4 @@ export function runningOrder(groups: AllScoresResult['groups'], mine: (e: SportE
     .map((e) => ({ e, turn: (turn.set(g.league, (turn.get(g.league) ?? -1) + 1), turn.get(g.league)!) })));
   const chosen = all.sort((a, b) => Number(mine(b.e)) - Number(mine(a.e)) || ORDER[a.e.state] - ORDER[b.e.state] || a.turn - b.turn || a.e.start.localeCompare(b.e.start)).slice(0, most);
   return chosen.map((c) => c.e).sort((a, b) => Number(mine(b)) - Number(mine(a)) || ORDER[a.state] - ORDER[b.state] || a.start.localeCompare(b.start));
-}
-
-/** The colours the two sides wear: their own, unless they'd look alike. Then one changes, the visitors first. */
-export function pairColors(away: Side, home: Side): [Side['color'], Side['color']] {
-  if (apart(away.color, home.color)) return [away.color, home.color];
-  if (away.alt && apart(away.alt, home.color)) return [away.alt, home.color];
-  if (home.alt && apart(home.alt, away.color)) return [away.color, home.alt];
-  return [null, home.color];
 }

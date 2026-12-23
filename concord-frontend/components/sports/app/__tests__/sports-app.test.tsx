@@ -28,8 +28,9 @@ import { SimpleBoard } from '../sports/simple/SimpleBoard';
 import { SimpleRow } from '../sports/simple/SimpleRow';
 import { Bases } from '../sports/baseball/BaseballRow';
 import { sportById } from '../sports/registry';
-import { pairColors, headline, runningOrder, sideLine } from '../home/front';
+import { headline, runningOrder, sideLine } from '../home/front';
 import type { AllScoresResult, Board, Follow, SportEvent, SportNow } from '../types';
+import { pairColors } from '../shared/teamColor';
 import { board, gamePage } from './espn';
 
 type Reply = { ok: boolean; result?: unknown; error?: string };

@@ -1,5 +1,6 @@
 'use client';
 import { teamStyle } from '../../shared/game-parts';
+import { pairColors } from '../../shared/teamColor';
 import type { FieldSituation, FootballEvent } from './types';
 
 /** Yards from the left goal line. The visitors defend the left end and drive right. */
@@ -23,9 +24,11 @@ export function Field({ event }: { event: FootballEvent }) {
   if (!s) return null;
   const at = fieldPosition(s);
   const words = situationWords(event, s);
+  // Two red teams would otherwise get two red end zones.
+  const [away, home] = pairColors(event.away, event.home);
   const x = (yard: number) => 10 + yard;
   return (
-    <div className="space-y-1" style={{ ...teamStyle(event.away, '--away'), ...teamStyle(event.home, '--home') }}>
+    <div className="space-y-1" style={{ ...teamStyle({ color: away }, '--away'), ...teamStyle({ color: home }, '--home') }}>
       {at && (
         <svg viewBox="0 0 120 14" className="sb-gridiron" role="img" aria-label={`The ball is on the field: ${words}`}>
           <rect className="sb-turf" width="120" height="14" rx="1.5" />

@@ -10,12 +10,11 @@
 
 import { useState, type CSSProperties } from 'react';
 import { logoSources, sidesOf } from '../shared/game-parts';
-import { gearColor } from '../shared/teamColor';
+import { gearColor, pairColors } from '../shared/teamColor';
 import { par } from '../sports/golf/Leaderboard';
 import type { GolfEvent } from '../sports/golf/types';
 import type { TennisEvent, TennisMatch } from '../sports/tennis/types';
 import type { Side, SportEvent } from '../types';
-import { pairColors } from './front';
 
 const PICTURED = new Set(['football', 'basketball', 'baseball', 'hockey', 'soccer', 'tennis', 'golf']);
 const TEAM_GEAR = new Set(['football', 'basketball', 'baseball', 'hockey', 'soccer']);

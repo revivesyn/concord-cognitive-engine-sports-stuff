@@ -1,3 +1,5 @@
+import type { Side } from '../types';
+
 /**
  * A team's own colour, made safe to put behind light text on a dark board:
  * near-black colours are lifted until you can see them, bright ones are held
@@ -40,4 +42,13 @@ export function apart(a?: string | null, b?: string | null): boolean {
   if (!a || !b) return true;
   const [x, y] = [seen(a), seen(b)];
   return Math.hypot(...x.map((v, i) => v - y[i])) > 0.08;
+}
+
+type Worn = Pick<Side, 'color'> & Partial<Pick<Side, 'alt'>>;
+/** The colours the two sides wear: their own, unless they'd look alike. Then one changes, the visitors first. */
+export function pairColors(away: Worn, home: Worn): [Side['color'], Side['color']] {
+  if (apart(away.color, home.color)) return [away.color, home.color];
+  if (away.alt && apart(away.alt, home.color)) return [away.alt, home.color];
+  if (home.alt && apart(home.alt, away.color)) return [away.color, home.alt];
+  return [null, home.color];
 }
