@@ -14,10 +14,12 @@ const FIELDS: Record<string, ReactNode> = {
   soccer: <><rect x="20" y="10" width="960" height="500" /><path d="M500 10v500M20 110h150v300H20M980 110H830v300h150M20 192h52v136H20M980 192h-52v136h52M170 200a75 75 0 0 1 0 120M830 200a75 75 0 0 0 0 120" /><circle cx="500" cy="260" r="84" /><circle cx="500" cy="260" r="3" /></>,
 };
 
+export const FieldMarks = ({ sport }: { sport: string }) => <>{FIELDS[sport] || FIELDS.home}</>;
+
 export function FieldLines({ sport }: { sport: string }) {
   return (
     <div aria-hidden className="sb-field">
-      <svg viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet">{FIELDS[sport] || FIELDS.home}</svg>
+      <svg viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet"><FieldMarks sport={sport} /></svg>
     </div>
   );
 }
