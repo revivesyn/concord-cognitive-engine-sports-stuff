@@ -258,6 +258,24 @@ describe('sports home', () => {
     expect(calls('today')).toHaveLength(0);
   });
 
+  it('pictures the game you point at, but never changes under a tap', async () => {
+    h.auth = { isAuthenticated: false, isLoading: false };
+    replies['sport-catalog'] = () => ok(now);
+    const events = board('nba-board-final', 'nba').events;
+    replies['all-scores'] = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [], groups: [{ sport: 'basketball', league: 'nba', leagueName: 'NBA', events }] });
+    const { container } = show(<SportsHome />);
+    const order = within(await screen.findByRole('region', { name: 'Tuesday, December 22' }));
+    const second = order.getAllByRole('listitem')[1].querySelector('a')!;
+    const chosen = () => container.querySelector('.hm-feature strong')!.textContent;
+    const start = chosen();
+    const point = (pointerType: string) => { const e = new MouseEvent('pointerover', { bubbles: true }); Object.defineProperty(e, 'pointerType', { value: pointerType }); fireEvent(second, e); };
+    point('touch');
+    expect(chosen()).toBe(start);
+    point('mouse');
+    expect(chosen()).not.toBe(start);
+    expect(second).toHaveAttribute('data-on');
+  });
+
   it('asks who you follow until you follow someone', async () => {
     replies['sport-catalog'] = () => ok(now);
     show(<SportsHome />);

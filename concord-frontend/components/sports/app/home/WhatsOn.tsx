@@ -66,7 +66,8 @@ function Line({ event, on, mine, onPick }: { event: SportEvent; on: boolean; min
   const match = event.kind === 'match';
   return (
     <li data-sport={event.sport}>
-      <Link href={gameHref(event)} data-on={on || undefined} onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPick(); }} onFocus={onPick}>
+      {/* Mouse and keyboard only: on a phone the picture is above the list, and changing it mid-tap would move the link away. */}
+      <Link href={gameHref(event)} data-on={on || undefined} onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPick(); }} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) onPick(); }}>
         <span className="hm-when">{event.state === 'scheduled' && !event.timeTbd ? clockTime(event.start) : <Status event={event} />}<span className="sb-muted"><SportIcon sport={event.sport} size={15} />{league(event)}</span></span>
         {match ? (
           <span className="hm-teams">
