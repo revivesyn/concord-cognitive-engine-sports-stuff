@@ -52,6 +52,12 @@ function shapeWeeks(raw) {
   };
 }
 
+/** The days a league plays, oldest first. ESPN sends a list of days off for some leagues, which says nothing here. */
+function playDays(raw) {
+  const l = raw.leagues?.[0];
+  return l?.calendarIsWhitelist === true && Array.isArray(l.calendar) ? l.calendar.filter((d) => typeof d === "string").map((d) => d.slice(0, 10)) : [];
+}
+
 /**
  * One league's scoreboard. With no date or week ESPN picks its current one (or
  * the next with games, out of season) and the reply says which it used.
@@ -68,7 +74,7 @@ export function readBoard({ sport, league }, date = null, week = null) {
     return {
       date: date ? `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}` : (raw.day?.date || raw.eventsDate?.date || "").slice(0, 10) || null,
       week: raw.week?.number ?? null,
-      ...(sport.nav === "week" ? shapeWeeks(raw) : {}),
+      ...(sport.nav === "week" ? shapeWeeks(raw) : { playDays: playDays(raw) }),
       events: raw.events.map((e) => {
         const event = shapeEvent(e, sport, league);
         return { ...event, detail: sport.module.boardDetail?.(e, event, league) || null };

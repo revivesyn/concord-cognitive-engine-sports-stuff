@@ -9,6 +9,7 @@
 //   nav         "day"  boards are asked for by date
 //               "week" boards are asked for by week; with none, ESPN's current week is shown
 //               "event" the season is a list of tournaments, and the board is the current one
+//   streaks     its table says how many in a row each team has won
 //   module      { boardDetail(raw, event, league), eventDetail(raw, event, league) } for two-sided games, or
 //               { readBoard, readEvent, readPlayer, readRanking, readSeason? } for a sport with players and tournaments
 //
@@ -47,14 +48,14 @@ export function findLeague(code) {
 }
 
 registerSport({
-  id: "football", name: "Football", nav: "week", experience: "full", module: football,
+  id: "football", name: "Football", nav: "week", streaks: true, experience: "full", module: football,
   leagues: [
     { id: "nfl", name: "NFL", path: "football/nfl", periods: 4 },
     { id: "ncaaf", name: "College", path: "football/college-football", query: "groups=80&limit=300", periods: 4 },
   ],
 });
 registerSport({
-  id: "basketball", name: "Basketball", experience: "full", module: basketball,
+  id: "basketball", name: "Basketball", streaks: true, experience: "full", module: basketball,
   leagues: [
     { id: "nba", name: "NBA", path: "basketball/nba", periods: 4 },
     { id: "wnba", name: "WNBA", path: "basketball/wnba", periods: 4 },
@@ -63,11 +64,11 @@ registerSport({
   ],
 });
 registerSport({
-  id: "baseball", name: "Baseball", experience: "full", module: baseball,
+  id: "baseball", name: "Baseball", streaks: true, experience: "full", module: baseball,
   leagues: [{ id: "mlb", name: "MLB", path: "baseball/mlb" }],
 });
 registerSport({
-  id: "hockey", name: "Hockey", experience: "full", module: hockey,
+  id: "hockey", name: "Hockey", streaks: true, experience: "full", module: hockey,
   leagues: [{ id: "nhl", name: "NHL", path: "hockey/nhl", periods: 3 }],
 });
 registerSport({

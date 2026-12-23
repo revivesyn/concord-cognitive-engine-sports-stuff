@@ -6,6 +6,8 @@
 //   leaderboard  one ranked field, no two sides (golf)
 // Only named fields are copied across, so ESPN's betting blocks never are.
 
+import { starOf } from "./stars.js";
+
 const BY_NAME = {
   STATUS_POSTPONED: "postponed", STATUS_CANCELED: "canceled", STATUS_ABANDONED: "canceled", STATUS_FORFEIT: "final",
   STATUS_SUSPENDED: "delayed", STATUS_DELAYED: "delayed", STATUS_RAIN_DELAY: "delayed",
@@ -32,7 +34,9 @@ export const num = (v) => {
 /** ESPN gives period scores as { value } on boards and { displayValue } in game detail. */
 export const lineScores = (c) => (c?.linescores || []).map((l) => num(l.value ?? l.displayValue));
 
-function shapeSide(c, showScore) {
+const hex = (v) => (/^[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : null);
+
+function shapeSide(c, showScore, star) {
   const t = c?.team || {};
   const rank = num(c?.curatedRank?.current);
   return {
@@ -40,13 +44,14 @@ function shapeSide(c, showScore) {
     name: t.displayName || t.name || "To be decided",
     short: t.shortDisplayName || t.name || t.abbreviation || "TBD",
     abbrev: t.abbreviation || null,
-    color: /^[0-9a-f]{6}$/i.test(t.color || "") ? t.color.toLowerCase() : null,
+    color: hex(t.color), alt: hex(t.alternateColor),
     logo: t.logo || t.logos?.[0]?.href || null,
     // Before a game, and when one is postponed, ESPN sends "0". That isn't a score.
     score: showScore ? num(typeof c?.score === "object" ? c.score?.value : c?.score) : null,
     winner: c?.winner === true,
     record: c?.records?.[0]?.summary || c?.record?.[0]?.displayValue || c?.record?.[0]?.summary || null,
     rank: rank && rank <= 25 ? rank : null, // 99 means unranked
+    star,
   };
 }
 
@@ -71,8 +76,8 @@ export function shapeEvent(e, sport, league) {
     city: comp.venue?.address?.city || null,
     broadcast: comp.broadcast || null,
     note: comp.notes?.find((n) => n.headline)?.headline || null,
-    away: shapeSide(away, showScore),
-    home: shapeSide(home, showScore),
+    away: shapeSide(away, showScore, starOf(away, comp, sport, state)),
+    home: shapeSide(home, showScore, starOf(home, comp, sport, state)),
   };
 }
 

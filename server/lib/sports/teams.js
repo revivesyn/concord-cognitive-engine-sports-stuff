@@ -8,7 +8,7 @@
 import { read, SITE } from "./espn-client.js";
 import { num, shapeEvent } from "./events.js";
 
-const STANDINGS = "https://site.api.espn.com/apis/v2/sports";
+export const STANDINGS = "https://site.api.espn.com/apis/v2/sports";
 const MIN = 60_000, HOUR = 60 * MIN;
 const hex = (v) => (/^[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : null);
 const text = (v) => (v == null || v === "" ? null : String(v).trim() || null);
@@ -168,7 +168,7 @@ function worked(e, name) {
   return { value, displayValue: name === "winPercent" ? value.toFixed(3).replace(/^0/, "") : String(value) };
 }
 
-function* leaves(node) {
+export function* leaves(node) {
   if (node?.standings?.entries?.length) yield { name: text(node.name), entries: node.standings.entries };
   for (const c of node?.children || []) yield* leaves(c);
 }
@@ -209,7 +209,7 @@ function readStandings({ sport, league }, group) {
   });
 }
 
-const BETTING = /\b(bet|bets|betting|bettors?|odds|wagers?|parlays?|sportsbooks?|fantasy|props?|point spread|over\/under|picks against)\b/i;
+export const BETTING = /\b(bet|bets|betting|bettors?|odds|wagers?|parlays?|sportsbooks?|fantasy|props?|point spread|over\/under|picks against)\b/i;
 
 /** Headlines about the team, without ESPN's betting and fantasy desks. */
 function readNews({ league }, id) {

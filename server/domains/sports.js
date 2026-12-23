@@ -23,8 +23,8 @@ import { actorId } from "../lib/lens-authz.js";
 import {
   cleanCode, findGame as findPickGame, GROUP_LIMIT, groupPicks, groupTable, hasStake, inviteCode, MEMBER_LIMIT, readPickBoard, recordOf, setPick, settleAll,
 } from "../lib/sports/pickem.js";
-import { onDay } from "../lib/sports/events.js";
-import { todayFor, todayEverywhere, safeZone, localDay } from "../lib/sports/today.js";
+import { todayFor, todayEverywhere, sportNow, safeZone } from "../lib/sports/today.js";
+import { frontPage } from "../lib/sports/front.js";
 
 const SPORTSDB_BASE = "https://www.thesportsdb.com/api/v1/json";
 const ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports";
@@ -432,22 +432,7 @@ export default function registerSportsActions(registerLensAction) {
         leagues: sport.leagues.map((l) => ({ id: l.id, name: l.name })),
       };
       if (params.counts !== true) return out;
-      const boards = await Promise.allSettled(sport.leagues.map((league) => readBoard({ sport, league })));
-      const answered = boards.filter((b) => b.status === "fulfilled").map((b) => b.value.events);
-      const events = answered.flat();
-      const tz = safeZone(params.tz), day = localDay(Date.now(), tz);
-      // At a tennis tournament what's counted is its matches.
-      const each = (list) => list.flatMap((e) => (e.kind === "tournament" ? e.detail.matches : [e]));
-      const ahead = [
-        ...each(events).filter((e) => e.state === "scheduled").map((e) => e.start),
-        ...boards.map((b) => b.value?.next),
-      ].filter((d) => d && Date.parse(d) > Date.now()).sort();
-      return {
-        ...out,
-        live: answered.length ? each(events).filter((e) => e.state === "live").length : null,
-        today: answered.length ? each(events.map((e) => onDay(e, day, tz)).filter(Boolean)).length : null,
-        nextStart: ahead[0] || null,
-      };
+      return { ...out, ...(await sportNow(sport, safeZone(params.tz))) };
     }));
     return { ok: true, result: { sports, fetchedAt: spNow() } };
   }, { guestRead: true });
@@ -459,7 +444,7 @@ export default function registerSportsActions(registerLensAction) {
     const date = /^\d{8}$/.test(String(params.date || "")) ? String(params.date) : null;
     const week = found.sport.nav === "week" && isWeek(params.week) ? params.week : null;
     try {
-      const board = await readBoard(found, date, week);
+      const { playDays: _days, ...board } = await readBoard(found, date, week);
       return { ok: true, result: { sport: found.sport.id, league: found.league.id, leagueName: found.league.name, nav: found.sport.nav, ...board, source: "ESPN" } };
     } catch { return { ok: false, reason: "source_down", error: ESPN_DOWN }; }
   }, { guestRead: true });
@@ -553,6 +538,13 @@ export default function registerSportsActions(registerLensAction) {
     const { allFailed, ...day } = await todayEverywhere(params.tz);
     if (allFailed) return { ok: false, reason: "source_down", error: ESPN_DOWN };
     return { ok: true, result: day };
+  }, { guestRead: true });
+
+  // Stories, winning streaks and the week ahead. params: { tz }. A part ESPN didn't answer is null.
+  registerLensAction("sports", "front-page", async (_ctx, _a, params = {}) => {
+    const { allFailed, ...page } = await frontPage(params.tz);
+    if (allFailed) return { ok: false, reason: "source_down", error: ESPN_DOWN };
+    return { ok: true, result: page };
   }, { guestRead: true });
 
   // params: { tz: IANA zone } — today is the viewer's day, not the server's.

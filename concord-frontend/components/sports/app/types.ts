@@ -7,7 +7,11 @@ export interface Side {
   score: number | null; winner: boolean; record: string | null; rank: number | null;
   /** The team's own colour, six hex digits, when ESPN gives one. */
   color?: string | null;
+  alt?: string | null;
+  /** The player ESPN picks out for this side: season figures before a game, the game's own after it starts. */
+  star?: Star | null;
 }
+export interface Star { id: string | null; name: string; photo: string | null; line: string | null }
 
 export interface SportEvent<D = unknown> {
   id: string; kind: 'match' | 'tournament' | 'leaderboard';

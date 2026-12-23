@@ -1,0 +1,519 @@
+{
+ "leagues": [
+  {
+   "id": "23",
+   "calendarType": "list",
+   "calendarIsWhitelist": true,
+   "calendar": []
+  }
+ ],
+ "week": {
+  "number": 1
+ },
+ "season": {
+  "year": 2026,
+  "type": 3
+ },
+ "events": [
+  {
+   "id": "401874417",
+   "date": "2026-12-26T17:00Z",
+   "name": "Virginia Cavaliers at Northwestern Wildcats",
+   "shortName": "UVA VS NU",
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, December 26th at 12:00 PM EST",
+     "shortDetail": "12/26 - 12:00 PM EST"
+    },
+    "period": 0,
+    "displayClock": "0:00"
+   },
+   "competitions": [
+    {
+     "id": "401874417",
+     "date": "2026-12-26T17:00Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "venue": {
+      "id": "4102",
+      "fullName": "Yankee Stadium",
+      "address": {
+       "city": "Bronx",
+       "state": "NY",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "broadcast": "ABC",
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Bad Boy Mowers Pinstripe Bowl"
+      }
+     ],
+     "competitors": [
+      {
+       "id": "77",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "7-5"
+        }
+       ],
+       "team": {
+        "id": "77",
+        "location": "Northwestern",
+        "name": "Wildcats",
+        "abbreviation": "NU",
+        "displayName": "Northwestern Wildcats",
+        "shortDisplayName": "Northwestern",
+        "color": "492f92",
+        "alternateColor": "ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png"
+       }
+      },
+      {
+       "id": "258",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "7-5"
+        }
+       ],
+       "team": {
+        "id": "258",
+        "location": "Virginia",
+        "name": "Cavaliers",
+        "abbreviation": "UVA",
+        "displayName": "Virginia Cavaliers",
+        "shortDisplayName": "Virginia",
+        "color": "232d4b",
+        "alternateColor": "f84c1e",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874418",
+   "date": "2026-12-26T19:00Z",
+   "name": "James Madison Dukes at Pittsburgh Panthers",
+   "shortName": "JMU VS PITT",
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, December 26th at 2:00 PM EST",
+     "shortDetail": "12/26 - 2:00 PM EST"
+    },
+    "period": 0,
+    "displayClock": "0:00"
+   },
+   "competitions": [
+    {
+     "id": "401874418",
+     "date": "2026-12-26T19:00Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "venue": {
+      "id": "4245",
+      "fullName": "Fenway Park",
+      "address": {
+       "city": "Boston",
+       "state": "MA",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "broadcast": "ESPN",
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Wasabi Fenway Bowl"
+      }
+     ],
+     "competitors": [
+      {
+       "id": "221",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "221",
+        "location": "Pittsburgh",
+        "name": "Panthers",
+        "abbreviation": "PITT",
+        "displayName": "Pittsburgh Panthers",
+        "shortDisplayName": "Pitt",
+        "color": "003594",
+        "alternateColor": "ffb81c",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png"
+       }
+      },
+      {
+       "id": "256",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "9-3"
+        }
+       ],
+       "team": {
+        "id": "256",
+        "location": "James Madison",
+        "name": "Dukes",
+        "abbreviation": "JMU",
+        "displayName": "James Madison Dukes",
+        "shortDisplayName": "James Madison",
+        "color": "450084",
+        "alternateColor": "cbb677",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874419",
+   "date": "2026-12-26T20:30Z",
+   "name": "Illinois Fighting Illini at North Carolina Tar Heels",
+   "shortName": "ILL VS UNC",
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, December 26th at 3:30 PM EST",
+     "shortDetail": "12/26 - 3:30 PM EST"
+    },
+    "period": 0,
+    "displayClock": "0:00"
+   },
+   "competitions": [
+    {
+     "id": "401874419",
+     "date": "2026-12-26T20:30Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "venue": {
+      "id": "3628",
+      "fullName": "Bank of America Stadium",
+      "address": {
+       "city": "Charlotte",
+       "state": "NC",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "broadcast": "ABC",
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Duke's Mayo Bowl"
+      }
+     ],
+     "competitors": [
+      {
+       "id": "153",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "153",
+        "location": "North Carolina",
+        "name": "Tar Heels",
+        "abbreviation": "UNC",
+        "displayName": "North Carolina Tar Heels",
+        "shortDisplayName": "North Carolina",
+        "color": "7bafd4",
+        "alternateColor": "13294b",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png"
+       }
+      },
+      {
+       "id": "356",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "356",
+        "location": "Illinois",
+        "name": "Fighting Illini",
+        "abbreviation": "ILL",
+        "displayName": "Illinois Fighting Illini",
+        "shortDisplayName": "Illinois",
+        "color": "ff5f05",
+        "alternateColor": "13294b",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874420",
+   "date": "2026-12-26T22:30Z",
+   "name": "Marshall Thundering Herd at Central Michigan Chippewas",
+   "shortName": "MRSH VS CMU",
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, December 26th at 5:30 PM EST",
+     "shortDetail": "12/26 - 5:30 PM EST"
+    },
+    "period": 0,
+    "displayClock": "0:00"
+   },
+   "competitions": [
+    {
+     "id": "401874420",
+     "date": "2026-12-26T22:30Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "venue": {
+      "id": "6526",
+      "fullName": "Hancock Whitney Stadium",
+      "address": {
+       "city": "Mobile",
+       "state": "AL",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "broadcast": "ESPN",
+     "notes": [
+      {
+       "type": "event",
+       "headline": "68 Ventures Bowl"
+      }
+     ],
+     "competitors": [
+      {
+       "id": "2117",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "2117",
+        "location": "Central Michigan",
+        "name": "Chippewas",
+        "abbreviation": "CMU",
+        "displayName": "Central Michigan Chippewas",
+        "shortDisplayName": "C Michigan",
+        "color": "4c0027",
+        "alternateColor": "fbab18",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png"
+       }
+      },
+      {
+       "id": "276",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "7-5"
+        }
+       ],
+       "team": {
+        "id": "276",
+        "location": "Marshall",
+        "name": "Thundering Herd",
+        "abbreviation": "MRSH",
+        "displayName": "Marshall Thundering Herd",
+        "shortDisplayName": "Marshall",
+        "color": "00b140",
+        "alternateColor": "000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874422",
+   "date": "2026-12-27T00:30Z",
+   "name": "Minnesota Golden Gophers at UCF Knights",
+   "shortName": "MINN VS UCF",
+   "status": {
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, December 26th at 7:30 PM EST",
+     "shortDetail": "12/26 - 7:30 PM EST"
+    },
+    "period": 0,
+    "displayClock": "0:00"
+   },
+   "competitions": [
+    {
+     "id": "401874422",
+     "date": "2026-12-27T00:30Z",
+     "timeValid": true,
+     "neutralSite": true,
+     "venue": {
+      "id": "3947",
+      "fullName": "Mountain America Stadium",
+      "address": {
+       "city": "Tempe",
+       "state": "AZ",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "broadcast": "ABC",
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Cactus Bowl"
+      }
+     ],
+     "competitors": [
+      {
+       "id": "2116",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "2116",
+        "location": "UCF",
+        "name": "Knights",
+        "abbreviation": "UCF",
+        "displayName": "UCF Knights",
+        "shortDisplayName": "UCF",
+        "color": "000000",
+        "alternateColor": "b4a169",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png"
+       }
+      },
+      {
+       "id": "135",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "overall",
+         "type": "total",
+         "summary": "6-6"
+        }
+       ],
+       "team": {
+        "id": "135",
+        "location": "Minnesota",
+        "name": "Golden Gophers",
+        "abbreviation": "MINN",
+        "displayName": "Minnesota Golden Gophers",
+        "shortDisplayName": "Minnesota",
+        "color": "5e0a2f",
+        "alternateColor": "fab41c",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
