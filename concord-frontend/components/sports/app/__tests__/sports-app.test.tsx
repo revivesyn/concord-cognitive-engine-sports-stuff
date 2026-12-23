@@ -28,7 +28,7 @@ import { SimpleBoard } from '../sports/simple/SimpleBoard';
 import { SimpleRow } from '../sports/simple/SimpleRow';
 import { Bases } from '../sports/baseball/BaseballRow';
 import { sportById } from '../sports/registry';
-import { floorColors, headline, runningOrder, sideLine } from '../home/front';
+import { pairColors, headline, runningOrder, sideLine } from '../home/front';
 import type { AllScoresResult, Board, Follow, SportEvent, SportNow } from '../types';
 import { board, gamePage } from './espn';
 
@@ -337,9 +337,13 @@ describe('what the front page says', () => {
     expect(runningOrder(groups, (g) => g.id === 'mine', 4).map((g) => g.id)).toEqual(['mine', 'x', 'a', 'y']);
   });
 
-  it('never paints both halves of a floor the same colour', () => {
+  it('never dresses both teams in the same colour', () => {
     const side = (color: string, alt: string | null) => ({ color, alt }) as never;
-    expect(floorColors(side('c8102e', 'ffffff'), side('ce1141', null)).map((c) => c.color)).toEqual(['ffffff', 'ce1141']);
-    expect(floorColors(side('c8102e', null), side('ce1141', null))[0].color).not.toBe('c8102e');
+    const wear = (a: [string, string | null], b: [string, string | null]) => pairColors(side(...a), side(...b));
+    expect(wear(['c8102e', 'ffffff'], ['ce1141', null])).toEqual(['ffffff', 'ce1141']);
+    expect(wear(['c8102e', 'cc1030'], ['ce1141', '000000'])).toEqual(['c8102e', '000000']);
+    expect(wear(['c8102e', null], ['ce1141', null])).toEqual([null, 'ce1141']);
+    // Dark green and navy are near each other as numbers, but nobody mixes up the Packers and the Bears.
+    expect(wear(['204e32', 'ffb612'], ['0b1c3a', 'e64100'])).toEqual(['204e32', '0b1c3a']);
   });
 });

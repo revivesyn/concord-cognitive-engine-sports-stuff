@@ -2,6 +2,7 @@
 
 import { lensCall } from '@/lib/lens-kit/api';
 import { matchName, startLabel } from '../shared/game-parts';
+import { apart } from '../shared/teamColor';
 import { dayName, viewerZone } from '../shared/time';
 import { useLiveBoard } from '../shared/useLiveBoard';
 import { SPORT_INFO } from '../sports/leagues';
@@ -73,13 +74,10 @@ export function runningOrder(groups: AllScoresResult['groups'], mine: (e: SportE
   return chosen.map((c) => c.e).sort((a, b) => Number(mine(b)) - Number(mine(a)) || ORDER[a.state] - ORDER[b.state] || a.start.localeCompare(b.start));
 }
 
-/** Which of a team's two colours to paint with, so the two halves of a floor never match. */
-export function floorColors(away: Side, home: Side): [Pick<Side, 'color'>, Pick<Side, 'color'>] {
-  const far = (a?: string | null, b?: string | null) => {
-    if (!a || !b) return true;
-    const [x, y] = [a, b].map((h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)));
-    return x.reduce((n, c, i) => n + Math.abs(c - y[i]), 0) > 130;
-  };
-  if (far(away.color, home.color)) return [{ color: away.color }, { color: home.color }];
-  return [{ color: away.alt && far(away.alt, home.color) ? away.alt : '3a4648' }, { color: home.color }];
+/** The colours the two sides wear: their own, unless they'd look alike. Then one changes, the visitors first. */
+export function pairColors(away: Side, home: Side): [Side['color'], Side['color']] {
+  if (apart(away.color, home.color)) return [away.color, home.color];
+  if (away.alt && apart(away.alt, home.color)) return [away.alt, home.color];
+  if (home.alt && apart(home.alt, away.color)) return [away.color, home.alt];
+  return [null, home.color];
 }

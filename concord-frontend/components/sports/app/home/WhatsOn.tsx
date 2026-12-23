@@ -2,23 +2,23 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-/** Today's running order beside a playing surface painted in the chosen game's two teams. */
+/** Today's running order beside the chosen game, shown through its sport's own gear. */
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BoardFrame, MissingLeagues, UpdatedAt } from '../shared/BoardFrame';
 import { useFollows } from '../shared/follows';
 import { gameHref, Logo, sidesOf, Status } from '../shared/game-parts';
-import { teamColor } from '../shared/teamColor';
 import { boardDay, clockTime } from '../shared/time';
-import { FieldMarks } from '../shell/FieldLines';
 import { SportIcon } from '../shell/SportIcon';
 import { leagueLabel } from '../sports/leagues';
 import { sportById } from '../sports/registry';
 import { hasFollowed } from '../sports/useSportBoard';
 import { sized } from '../team/pieces';
 import type { AllScoresResult, Side, SportEvent } from '../types';
-import { eventName, floorColors, runningOrder, useAllScores } from './front';
+import { Facts } from './Facts';
+import { eventName, runningOrder, useAllScores } from './front';
+import { fetchGear, Gear } from './Gear';
 
 const MOST = 6;
 const started = (e: SportEvent) => e.state === 'live' || e.state === 'final';
@@ -36,22 +36,15 @@ function Star({ side }: { side: Side }) {
   );
 }
 
-function Floor({ event }: { event: SportEvent }) {
+function Feature({ event, room }: { event: SportEvent; room: boolean }) {
   const match = event.kind === 'match';
   const keys = match ? sidesOf(event) : [];
-  const [a, b] = match ? floorColors(event[keys[0]], event[keys[1]]) : [null, null];
-  const paint = match ? { '--a': teamColor(a!.color), '--b': teamColor(b!.color) } : {};
   const place = [event.venue, event.city].filter(Boolean).join(', ');
   return (
-    <figure className="hm-floor" data-sport={event.sport} style={paint as CSSProperties}>
-      <div className="hm-surface" aria-hidden key={`${event.league}-${event.id}`}>
-        <div>
-          <svg viewBox="0 0 1000 520"><FieldMarks sport={event.sport} /></svg>
-          {keys.map((k) => <span key={k}><Logo side={event[k]} size={132} /></span>)}
-        </div>
-      </div>
+    <figure className="hm-feature" data-sport={event.sport} data-room={room || undefined}>
+      <Gear key={`${event.league}-${event.id}`} event={event} />
       <figcaption>
-        <p className="hm-floor-when"><Status event={event} /><span className="sb-muted">{[league(event), event.broadcast].filter(Boolean).join(', ')}</span></p>
+        <p className="hm-feature-when"><Status event={event} /><span className="sb-muted">{[league(event), event.broadcast].filter(Boolean).join(', ')}</span></p>
         {match ? (
           <div className="hm-versus">
             {keys.map((k) => (
@@ -62,6 +55,7 @@ function Floor({ event }: { event: SportEvent }) {
             ))}
           </div>
         ) : <p className="hm-side"><strong>{eventName(event)}</strong></p>}
+        <Facts event={event} />
         {(event.note || place) && <p className="sb-muted text-sm">{[event.note, place].filter(Boolean).join('. ')}</p>}
       </figcaption>
     </figure>
@@ -98,9 +92,13 @@ function Order({ data }: { data: AllScoresResult }) {
   const id = (e: SportEvent) => `${e.league}-${e.id}`;
   const [picked, setPicked] = useState<string | null>(null);
   const shown = events.find((e) => id(e) === picked) || events[0];
+  // The other games' pictures come after the first one, so they never hold it up.
+  const sports = [...new Set(events.map((e) => e.sport))].join();
+  useEffect(() => { const t = setTimeout(() => fetchGear(events), 1200); return () => clearTimeout(t); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sports]);
   return (
     <div className="hm-on">
-      <Floor event={shown} />
+      <Feature event={shown} room={events.some(started)} />
       <div className="min-w-0">
         <ol className="hm-order">{events.map((e) => <Line key={id(e)} event={e} on={e === shown} mine={mine(e)} onPick={() => setPicked(id(e))} />)}</ol>
         {total > events.length && <Link href="/lenses/sports?view=scores" className="sb-open">All {total} games today</Link>}

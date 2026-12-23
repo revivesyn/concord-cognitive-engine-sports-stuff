@@ -58,7 +58,7 @@ export function startLabel(e: Pick<SportEvent, 'start' | 'timeTbd'>): string {
 export function Status({ event }: { event: SportEvent }) {
   if (event.state === 'live') return <span className="sb-live"><span className="sb-lamp" aria-hidden />{event.statusText || 'Live'}</span>;
   if (event.state === 'scheduled') return <span>{startLabel(event)}</span>;
-  return <span>{event.statusText || event.state}</span>;
+  return <span>{event.statusText || event.state.charAt(0).toUpperCase() + event.state.slice(1)}</span>;
 }
 
 /** Team name for a board row, linked to the team's page: the full name when there's room, letters on a phone. */

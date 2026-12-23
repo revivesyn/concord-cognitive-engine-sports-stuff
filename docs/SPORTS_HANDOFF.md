@@ -45,6 +45,7 @@ Server, `server/lib/sports/`:
 Screen, `concord-frontend/components/sports/app/`:
 - `sports/registry.ts` and `sports/leagues.ts`: must list the same sports as the server. A test compares them.
 - `sports/<sport>/`: a `Row`, a `Board`, a `Game` and `types.ts`.
+- `home/`: the lens's front page. `Park` is the night park (`public/sports/park`), lit where there's play. `WhatsOn` is today's running order; `Gear` pictures the chosen game with its sport's own gear in both teams' colours (`public/sports/gear`: one picture a sport and two masks), and `Facts` says what matters in that sport. A sport with no picture yet simply shows its score.
 - `picks/`: Pick'em, on Home and as the last page of every sport.
 - `sports/BoardPage.tsx` and `sports/GamePage.tsx`: the frame around every sport's board and game.
 - `shared/`: pieces more than one sport uses (`PeriodLine`, `TeamStats`, `StatTable`).

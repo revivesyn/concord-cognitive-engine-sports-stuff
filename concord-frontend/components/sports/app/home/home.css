@@ -1,7 +1,7 @@
 /*
  * The sports lens's front page: sport seen from above. It opens on a park with
  * all seven grounds, then lays each part of the day out on a surface of its
- * own: a painted floor, a running track, a paper slip. Only Home uses this.
+ * own: the sports' own gear, a running track, a paper slip. Only Home uses this.
  */
 .sb-page:has(> .hm) > .sb-field { display: none; }
 .sb-page > .hm { --edge: clamp(1rem, 2.5cqi, 2rem); max-width: none; margin: -1.25rem calc(var(--edge) * -1) 0; }
@@ -68,23 +68,33 @@ a.hm-crest:hover { box-shadow: 0 0 0 2px var(--lk-accent), 0 6px 14px -6px rgb(0
 
 @container sb (max-width: 44rem) { .hm-follows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; } .hm-follows li { align-items: start; gap: .6rem; } .hm-follows li > span > :not(strong) { font-size: .875rem; line-height: 1.35; } .hm-follows strong { font-size: 1.125rem; } .hm-crest { width: 2.75rem; height: 2.75rem; } .hm-follows .sb-logo { width: 30px !important; height: 30px !important; } }
 
-/* what's on: a painted floor and the running order */
+/* what's on: the chosen game's gear and the running order */
 .hm-on { display: grid; gap: 1.5rem clamp(1.5rem, 4cqi, 3.5rem); }
-@container sb (min-width: 62rem) { .hm-on { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: start; } .hm-floor { position: sticky; top: 1rem; } }
-.hm-surface { perspective: 60rem; padding: 0 0 .25rem; overflow: hidden; }
-.hm-surface > div { position: relative; aspect-ratio: 1000 / 560; border-radius: 6px; transform: rotateX(34deg) scale(.95); transform-origin: 50% 62%; margin: -7% 0 -5%;
-  background: linear-gradient(90deg, var(--a, color-mix(in srgb, var(--lk-accent) 42%, #14201f)) 49.8%, var(--b, color-mix(in srgb, var(--lk-accent) 42%, #14201f)) 50.2%); box-shadow: 0 2.5rem 3rem -1rem rgb(0 0 0 / .75), 0 0 0 .55rem #1a2425, 0 .9rem 0 .55rem #0b1212; animation: hm-lay .55s var(--sb-ease); }
-@keyframes hm-lay { from { opacity: .25; transform: rotateX(46deg) scale(.92); } }
-.hm-surface > div::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(60% 80% at 50% 0, rgb(255 255 255 / .2), transparent 70%), linear-gradient(transparent 60%, rgb(0 0 0 / .3)); }
-.hm-surface svg { position: absolute; inset: 3.5% 1.5%; width: 97%; height: 93%; fill: none; stroke: #fff; stroke-width: 3; opacity: .62; }
-.hm-surface span { position: absolute; top: 50%; left: 25%; translate: -50% -50%; z-index: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); } .hm-surface span + span { left: 75%; }
-.hm-surface .sb-logo { width: clamp(4.5rem, 12cqi, 9rem) !important; height: auto !important; aspect-ratio: 1; }
-.hm-floor figcaption { display: grid; gap: .5rem; }
-.hm-floor-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-weight: 600; } .hm-floor-when .sb-muted { font-weight: 400; }
+@container sb (min-width: 62rem) { .hm-on { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: start; } .hm-feature { position: sticky; top: 1rem; } }
+.hm-gear { position: relative; container: gear / inline-size; aspect-ratio: 1280 / 800; overflow: hidden; background: #0a1111; animation: hm-lay .5s var(--sb-ease);
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); }
+@container sb (min-width: 44.01rem) { .hm-gear { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+@keyframes hm-lay { from { opacity: .2; scale: 1.035; } }
+.hm-shot, .hm-tint { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-tint { background: var(--a); mix-blend-mode: multiply; -webkit-mask: var(--mask) 0 0 / 100% 100% no-repeat; mask: var(--mask) 0 0 / 100% 100% no-repeat; } .hm-tint[data-side='b'] { background: var(--b); }
+/* Where each sport wears its crest, in shares of the picture. */
+.hm-badge { --x: 25%; --y: 50%; --w: 17%; --turn: none; position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; translate: -50% -50%; transform: var(--turn); display: grid; place-items: center; }
+.hm-badge[data-side='b'] { left: calc(100% - var(--x)); }
+.hm-badge img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 .5px rgb(255 255 255 / .9)) drop-shadow(0 0 .5px rgb(255 255 255 / .9)); } .hm-badge b { color: #fff; font-family: var(--sb-font-sign), sans-serif; font-size: 7cqi; line-height: 1; }
+[data-gear='football'] .hm-badge { --x: 15.5%; --y: 38.5%; --w: 16.5%; }
+[data-gear='basketball'] .hm-badge { --x: 24.5%; --y: 57%; --w: 17%; }
+[data-gear='baseball'] .hm-badge { --x: 25.2%; --y: 49%; --w: 10.5%; }
+[data-gear='soccer'] .hm-badge { --x: 24.3%; --y: 43%; --w: 19%; }
+[data-gear='hockey'] .hm-badge { --x: 24.5%; --y: 27%; --w: 25%; --turn: perspective(80cqi) rotateX(58deg); opacity: .9; } [data-gear='hockey'] .hm-badge img { filter: none; mix-blend-mode: multiply; }
+[data-gear='tennis'] .hm-badge { --x: 33.6%; --y: 30.5%; --w: 17%; --turn: rotate(-6deg); mix-blend-mode: normal; opacity: .82; } [data-gear='tennis'] .hm-badge[data-side='b'] { --turn: rotate(6deg); } [data-gear='tennis'] .hm-badge img { filter: none; }
+.hm-board { position: absolute; left: 5.2%; top: 7%; width: 52%; height: 57%; display: grid; grid-template-rows: 1fr 3.15fr; color: #f4f1e4; font-family: var(--sb-font-sign), sans-serif; font-weight: 700; line-height: 1; }
+.hm-board p { align-self: center; padding-inline: 2.5%; font-size: 5cqi; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hm-board ol { display: grid; grid-template-rows: repeat(3, 1fr); color: #14130e; } .hm-board li { display: grid; grid-template-columns: 6cqi minmax(0, 1fr) auto; gap: 1.4cqi; align-items: center; padding: .7cqi 3.5% 0; font-size: 5.4cqi; } .hm-board li span:nth-child(2) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .hm-board li b { font-weight: 800; }
+.hm-feature-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-weight: 600; } .hm-feature-when .sb-muted { font-weight: 400; }
 .hm-versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .hm-side { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .hm-side strong { min-width: 0; font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 1.6cqi, 2.5rem); line-height: 1; overflow-wrap: anywhere; }
-.hm-points { flex: none; font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(2.5rem, 1.6rem + 2.6cqi, 4rem); line-height: .85; color: var(--lk-text-muted); font-variant-numeric: tabular-nums; } .hm-won, .hm-floor:has(.sb-live) .hm-points { color: var(--sb-plate); }
+.hm-points { flex: none; font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(2.5rem, 1.6rem + 2.6cqi, 4rem); line-height: .85; color: var(--lk-text-muted); font-variant-numeric: tabular-nums; } .hm-won, .hm-feature:has(.sb-live) .hm-points { color: var(--sb-plate); }
 .hm-star { display: flex; align-items: end; gap: .75rem; min-height: 4.375rem; margin-top: .5rem; line-height: 1.3; }
 .hm-star img { flex: none; width: 96px; height: 70px; object-fit: cover; object-position: top; } .hm-star > span { display: grid; align-self: center; min-width: 0; font-size: .9375rem; } .hm-star strong { font-weight: 600; }
 .hm-order { border-top: 1px solid var(--lk-line); }
@@ -94,6 +104,15 @@ a.hm-crest:hover { box-shadow: 0 0 0 2px var(--lk-accent), 0 6px 14px -6px rgb(0
 .hm-teams { display: grid; gap: .2rem; min-width: 0; font-size: 1.0625rem; font-weight: 500; } .hm-teams > span { display: flex; align-items: center; gap: .6rem; min-width: 0; } .hm-teams > span > span:not(.sb-logo) { flex: 1; min-width: 0; } .hm-teams b { font-size: 1.1875rem; font-weight: 600; } .hm-lost { color: var(--lk-text-muted); }
 
 @container sb (max-width: 44rem) { .hm-star { align-items: center; gap: .6rem; } .hm-star img { width: 60px; height: 56px; } }
+
+.hm-feature figcaption { display: grid; align-content: start; gap: .75rem; }
+/* Room for the longest facts, more once games have started, so choosing a game doesn't move the page below. */
+@container sb (min-width: 62rem) { .hm-feature figcaption { min-height: 15.5rem; } .hm-feature[data-room] figcaption { min-height: 24rem; } }
+.hm-periods { font-size: .9375rem; } .hm-periods :is(td, th) { min-width: 2.1rem; padding: .2rem .4rem; text-align: center; font-weight: 400; } .hm-periods thead { color: var(--lk-text-muted); } .hm-periods tbody th { padding-left: 0; text-align: left; font-weight: 600; } .hm-periods tbody tr + tr { border-top: 1px solid var(--lk-line); } .hm-periods [data-now] { color: var(--sb-plate); font-weight: 600; }
+.hm-lines { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; font-size: .9375rem; } .hm-periods abbr { text-decoration: none; } .hm-lines b, .hm-pair b { font-weight: 600; } .hm-lines:empty { display: none; }
+.hm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; font-size: .9375rem; } .hm-pair p { display: grid; align-content: start; }
+.hm-shots { display: grid; gap: .35rem; } .hm-shots p { display: flex; justify-content: space-between; } .hm-shots b { font-weight: 600; } .hm-shots div { display: flex; gap: 3px; height: 8px; } .hm-shots i { flex-basis: 0; background: var(--lk-accent); border-radius: 2px; } .hm-shots i + i { background: color-mix(in srgb, var(--lk-accent) 38%, var(--lk-surface)); }
+.hm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem 1.5rem; } .hm-facts dt { color: var(--lk-text-muted); font-size: .875rem; } .hm-facts dd { font-weight: 500; }
 
 /* stories */
 .hm-stories { display: grid; gap: 2rem clamp(1.5rem, 3cqi, 2.75rem); }
@@ -146,5 +165,5 @@ a.hm-crest:hover { box-shadow: 0 0 0 2px var(--lk-accent), 0 6px 14px -6px rgb(0
 @container sb (min-width: 52rem) { .hm-index > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
 
 .hm-wait { display: grid; gap: 1rem; margin-top: 3rem; } .hm-wait i { height: 5rem; background: var(--lk-surface-raised); border-radius: 6px; } .hm-wait i:first-of-type { height: 18rem; }
-@media (prefers-reduced-motion: reduce) { .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } .hm-surface > div { animation: none; } .hm-story:has(a:hover) img { scale: none; } .hm-index-sport:hover, .hm-grounds a:is(:hover, :focus-visible) .hm-sign { translate: none; transform: none; } }
-[data-reduced-motion='true'] .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } [data-reduced-motion='true'] .hm-surface > div { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } .hm-gear { animation: none; } .hm-story:has(a:hover) img { scale: none; } .hm-index-sport:hover, .hm-grounds a:is(:hover, :focus-visible) .hm-sign { translate: none; transform: none; } }
+[data-reduced-motion='true'] .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } [data-reduced-motion='true'] .hm-gear { animation: none; }
