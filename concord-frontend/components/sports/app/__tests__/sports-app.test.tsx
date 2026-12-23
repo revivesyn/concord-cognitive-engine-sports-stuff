@@ -297,11 +297,11 @@ describe('sports home', () => {
     expect(mine.getByText(/my sox/)).toBeInTheDocument();
   });
 
-  it('lights only the grounds with play today, and still opens every sport when ESPN is down', async () => {
+  it('lights only the stands with play today, and still opens every sport when ESPN is down', async () => {
     replies['sport-catalog'] = () => ok(now);
     const v = show(<SportsHome />);
     await screen.findByText('3 live');
-    expect([...new Set([...v.container.querySelectorAll('.hm-lights')].map((el) => el.getAttribute('data-ground')))]).toEqual(['basketball']);
+    expect([...new Set([...v.container.querySelectorAll('.hm-lights')].map((el) => el.getAttribute('data-stand')))]).toEqual(['basketball']);
     v.unmount();
     delete replies['sport-catalog'];
     const w = show(<SportsHome />);

@@ -6,7 +6,7 @@ import { PicksHome } from '../picks/PicksHome';
 import { AllScoresView } from './AllScoresView';
 import { Front } from './Front';
 import { MoreView } from './MoreView';
-import { Park } from './Park';
+import { Display } from './Display';
 import { WhatsOn } from './WhatsOn';
 import { YourTeams } from './YourTeams';
 import './home.css';
@@ -22,7 +22,7 @@ export function SportsHome() {
   const view = useSearchParams()?.get('view');
   const active = TABS.find((t) => t.id === view)?.id || 'today';
   const tabs = TABS.map((t) => ({ ...t, on: t.id === active }));
-  if (active === 'today') return <div className="hm"><Park tabs={tabs} /><YourTeams /><WhatsOn /><Front /></div>;
+  if (active === 'today') return <div className="hm"><Display tabs={tabs} /><YourTeams /><WhatsOn /><Front /></div>;
   return (
     <div>
       <SectionBar label="Sports home" items={tabs} />

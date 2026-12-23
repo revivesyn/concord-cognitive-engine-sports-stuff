@@ -1,6 +1,6 @@
 /*
- * The sports lens's front page: sport seen from above. It opens on a park with
- * all seven grounds, then lays each part of the day out on a surface of its
+ * The sports lens's front page: seven stands of gear, one a sport.
+ * Below them it lays each part of the day out on a surface of its
  * own: the sports' own gear, a running track, a paper slip. Only Home uses this.
  */
 .sb-page:has(> .hm) > .sb-field { display: none; }
@@ -11,44 +11,44 @@
 .hm h2 { font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(2rem, 1.35rem + 2.1cqi, 3.25rem); line-height: 1; text-wrap: balance; }
 .hm-head p { margin-top: .3rem; }
 
-/* the park */
-.hm-park { position: relative; isolation: isolate; overflow: hidden; }
+/* the display */
+.hm-display { position: relative; isolation: isolate; overflow: hidden; }
 .hm-picture { position: absolute; z-index: -1; aspect-ratio: 2; }
 .hm-picture > img:first-child { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 .hm-picture[data-ready] > img:first-child { opacity: 1; }
 .hm-lights { position: absolute; max-width: none; opacity: 0; transition: filter .25s; }
 .hm-picture[data-ready] .hm-lights { animation: hm-strike .9s calc(.45s + var(--turn) * .24s) both; }
 @keyframes hm-strike { 0% { opacity: 0; } 12% { opacity: .55; } 20% { opacity: .1; } 38% { opacity: .8; } 46% { opacity: .5; } 100% { opacity: 1; } }
-.hm-park-words { position: relative; z-index: 2; max-width: calc(84rem + var(--edge) * 2); margin-inline: auto; padding: 1rem var(--edge) 0; pointer-events: none; }
-.hm-park-words > * { pointer-events: auto; }
-.hm-park-words .sb-sections { margin-bottom: .9rem; }
-.hm-park-words h1 { max-width: 20ch; font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(2.75rem, 1.5rem + 4.6cqi, 5.5rem); line-height: .92; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 24px rgb(4 9 9 / .8); }
-.hm-park-words p { max-width: 40ch; margin-top: .7rem; font-size: 1.0625rem; color: #d5ddd9; text-shadow: 0 1px 10px rgb(4 9 9 / .9); }
-.hm-grounds { position: absolute; z-index: 1; }
-.hm-grounds a { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: translateX(-50%); display: grid; justify-items: center; align-items: end; border-radius: 40%; }
-.hm-grounds a:focus-visible { outline-offset: -4px; }
+.hm-display-words { position: relative; z-index: 2; max-width: calc(84rem + var(--edge) * 2); margin-inline: auto; padding: 1rem var(--edge) 0; pointer-events: none; }
+.hm-display-words > * { pointer-events: auto; }
+.hm-display-words .sb-sections { margin-bottom: .9rem; }
+.hm-display-words h1 { max-width: 20ch; font-family: var(--sb-font-sign), sans-serif; font-weight: 800; font-size: clamp(2.75rem, 1.6rem + 3.45cqi, 4.75rem); line-height: .94; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 24px rgb(4 9 9 / .8); }
+.hm-display-words p { max-width: 40ch; margin-top: .7rem; font-size: 1.0625rem; color: #d5ddd9; text-shadow: 0 1px 10px rgb(4 9 9 / .9); }
+.hm-stands { position: absolute; z-index: 1; }
+.hm-stands a { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: translateX(-50%); display: grid; justify-items: center; align-items: end; border-radius: 40%; }
+.hm-stands a:focus-visible { outline-offset: -4px; }
 .hm-sign { display: grid; justify-items: center; padding: .3rem .8rem .4rem; border-radius: 9px; background: rgb(7 13 13 / .86); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lk-accent) 34%, transparent), 0 8px 20px -6px rgb(0 0 0 / .8); transition: transform .25s var(--sb-ease), background-color .2s, box-shadow .2s; white-space: nowrap; }
 .hm-sign strong { font-family: var(--sb-font-sign), sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.1; }
 .hm-sign > span { display: flex; align-items: center; gap: .4rem; min-height: 1.3em; font-size: .875rem; line-height: 1.3; color: #c1cbc8; }
-.hm-grounds a[data-on] .hm-sign > span { color: var(--lk-text); }
-.hm-grounds a:is(:hover, :focus-visible) .hm-sign { transform: translateY(-4px); background: var(--lk-accent); }
-.hm-grounds a:is(:hover, :focus-visible) .hm-sign, .hm-grounds a:is(:hover, :focus-visible) .hm-sign > span { color: var(--lk-on-accent); }
+.hm-stands a[data-on] .hm-sign > span { color: var(--lk-text); }
+.hm-stands a:is(:hover, :focus-visible) .hm-sign { transform: translateY(-4px); background: var(--lk-accent); }
+.hm-stands a:is(:hover, :focus-visible) .hm-sign, .hm-stands a:is(:hover, :focus-visible) .hm-sign > span { color: var(--lk-on-accent); }
 @container sb (min-width: 44.01rem) {
-  .hm-park { --wide: min(100cqi, 92rem); height: max(33rem, calc(var(--wide) * .6)); }
-  .hm-hello { display: flex; align-items: end; justify-content: space-between; gap: 2rem; } .hm-park-words .hm-hello p { flex: 0 1 25rem; margin: 0 0 .4rem; }
-  .hm-picture, .hm-grounds { left: 50%; bottom: 1.75rem; width: var(--wide); translate: -50% 0; }
-  .hm-grounds { aspect-ratio: 2; } .hm-grounds a { --x: var(--wide-x); --y: var(--wide-y); --w: var(--wide-w); --h: var(--wide-h); }
+  .hm-display { --wide: min(100cqi, 92rem); height: max(37.5rem, calc(var(--wide) * .605)); }
+  .hm-hello { display: flex; align-items: start; justify-content: space-between; gap: 2rem; } .hm-display-words .hm-hello p { flex: 0 1 25rem; margin: .5rem 0 0; }
+  .hm-picture, .hm-stands { left: 50%; bottom: 1.75rem; width: var(--wide); translate: -50% 0; }
+  .hm-stands { aspect-ratio: 2; } .hm-stands a { --x: var(--wide-x); --y: var(--wide-y); --w: var(--wide-w); --h: var(--wide-h); }
   .hm-picture:nth-of-type(2) { display: none; }
   .hm-picture { -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 90%, transparent); }
 }
 @container sb (max-width: 44rem) {
   .hm-picture:nth-of-type(1) { display: none; }
-  .hm-park { padding-bottom: calc(100cqi / .72 - 1.5rem); }
-  .hm-picture, .hm-grounds { left: 0; bottom: 1.25rem; width: 100cqi; aspect-ratio: .72; }
-  .hm-grounds a { --x: var(--tall-x); --y: var(--tall-y); --w: var(--tall-w); --h: var(--tall-h); }
+  .hm-display { padding-bottom: calc(100cqi / .58 + 1.25rem); }
+  .hm-picture, .hm-stands { left: 0; bottom: 2rem; width: 100cqi; aspect-ratio: .58; }
+  .hm-stands a { --x: var(--tall-x); --y: var(--tall-y); --w: var(--tall-w); --h: var(--tall-h); }
   .hm-picture { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 93%, transparent); }
   .hm-sign { padding: .2rem .55rem .3rem; } .hm-sign strong { font-size: 1.1875rem; } .hm-sign > span { font-size: .8125rem; }
-  .hm-sign { transform: translateY(38%); } .hm-grounds a:is(:hover, :focus-visible) .hm-sign { transform: translateY(calc(38% - 4px)); }
+  .hm-sign { transform: translateY(38%); } .hm-stands a:is(:hover, :focus-visible) .hm-sign { transform: translateY(calc(38% - 4px)); }
 }
 
 @container sb (min-width: 44.01rem) and (max-width: 60rem) { .hm-sign { padding: .2rem .55rem .3rem; } .hm-sign strong { font-size: 1.1875rem; } .hm-sign > span { font-size: .8125rem; } }
@@ -165,5 +165,5 @@ a.hm-crest:hover { box-shadow: 0 0 0 2px var(--lk-accent), 0 6px 14px -6px rgb(0
 @container sb (min-width: 52rem) { .hm-index > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
 
 .hm-wait { display: grid; gap: 1rem; margin-top: 3rem; } .hm-wait i { height: 5rem; background: var(--lk-surface-raised); border-radius: 6px; } .hm-wait i:first-of-type { height: 18rem; }
-@media (prefers-reduced-motion: reduce) { .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } .hm-gear { animation: none; } .hm-story:has(a:hover) img { scale: none; } .hm-index-sport:hover, .hm-grounds a:is(:hover, :focus-visible) .hm-sign { translate: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } .hm-gear { animation: none; } .hm-story:has(a:hover) img { scale: none; } .hm-index-sport:hover, .hm-stands a:is(:hover, :focus-visible) .hm-sign { translate: none; transform: none; } }
 [data-reduced-motion='true'] .hm-picture[data-ready] .hm-lights { animation: none; opacity: 1; } [data-reduced-motion='true'] .hm-gear { animation: none; }
