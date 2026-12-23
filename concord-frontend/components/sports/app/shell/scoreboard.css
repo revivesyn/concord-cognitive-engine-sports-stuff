@@ -231,16 +231,6 @@ a.sb-side { position: relative; z-index: 1; } a.sb-side:hover .sb-team { text-de
 .sb-toplist a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 /* home */
-.sb-sportboard { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); border-radius: 14px; border: 1px solid var(--lk-line); overflow: hidden; background: var(--lk-surface-raised); box-shadow: var(--sb-lift); }
-.sb-sportboard a { position: relative; display: grid; gap: .1rem; align-content: center; min-height: 92px; padding: .8rem 1.1rem; overflow: hidden; box-shadow: 0 0 0 1px var(--lk-line); background: linear-gradient(155deg, color-mix(in srgb, var(--lk-accent) 20%, var(--lk-surface-raised)), var(--lk-surface-raised) 72%); transition: background-color .2s; }
-.sb-sportboard a::before { content: ''; position: absolute; inset: 0; background: linear-gradient(155deg, color-mix(in srgb, var(--lk-accent) 26%, transparent), transparent 85%); opacity: 0; transition: opacity .2s; }
-.sb-sportboard a:hover::before { opacity: 1; }
-.sb-sportboard strong, .sb-sportboard span { position: relative; }
-.sb-sportboard strong { font-family: var(--sb-font-sign), sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
-.sb-tilemark { position: absolute; right: -14px; bottom: -20px; color: var(--lk-accent); opacity: .34; transition: transform .35s var(--sb-ease), opacity .2s; }
-.sb-sportboard a:hover .sb-tilemark { transform: rotate(-8deg) scale(1.05); opacity: .55; }
-@container sb (max-width: 44rem) { .sb-tilemark { width: 68px; height: 68px; right: -16px; bottom: -22px; } }
-.sb-sportboard a .sb-muted { color: #c1cbc8; }
 .sb-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); column-gap: 2rem; }
 .sb-teams li { display: flex; align-items: center; gap: .75rem; min-height: 60px; border-bottom: 1px solid color-mix(in srgb, var(--lk-line) 75%, transparent); }
 .sb-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -255,7 +245,7 @@ a.sb-side { position: relative; z-index: 1; } a.sb-side:hover .sb-team { text-de
 .sb-tool :is([class^='bg-red-600'], [class*=' bg-red-600'], [class^='bg-neon-blue '], [class*=' bg-neon-blue '], [class*=' bg-neon-cyan/30']) { background-color: var(--lk-accent); color: var(--lk-on-accent); font-weight: 600; }
 .sb-tool :is([class^='bg-red-600'], [class*=' bg-red-600'], [class^='bg-neon-blue '], [class*=' bg-neon-blue '], [class*=' bg-neon-cyan/30']):hover { background-color: color-mix(in srgb, var(--lk-accent) 86%, #fff); }
 
-@media (prefers-reduced-motion: reduce) { .sb-drop { animation: none; } .scoreboard *, .scoreboard *::before, .scoreboard *::after { transition: none !important; } .sb-game:has(.sb-open:hover), .sb-sportboard a:hover .sb-tilemark { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-drop { animation: none; } .scoreboard *, .scoreboard *::before, .scoreboard *::after { transition: none !important; } .sb-game:has(.sb-open:hover) { transform: none; } }
 [data-reduced-motion='true'] .sb-drop { animation: none; }
 [data-reduced-motion='true'] .scoreboard * { transition: none !important; }
 

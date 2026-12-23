@@ -125,7 +125,8 @@ export function readTeams({ league }) {
 
 /** A team's games still to come, soonest first. */
 export function readSchedule({ sport, league }, teamId) {
-  const url = `${SITE}/${league.path}/teams/${teamId}/schedule`;
+  // For soccer the plain schedule holds only results; its fixtures are asked for by name.
+  const url = `${SITE}/${league.path}/teams/${teamId}/schedule${sport.id === "soccer" ? "?fixture=true" : ""}`;
   return read(`schedule:${league.id}:${teamId}`, url, 3_600_000, (raw) => {
     if (!Array.isArray(raw?.events)) throw new Error("espn schedule: no events list");
     return {

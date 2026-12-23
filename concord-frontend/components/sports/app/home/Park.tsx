@@ -41,8 +41,10 @@ export function Park({ tabs }: { tabs: { id: string; label: string; href: string
       <Picture shape="wide" on={on} /><Picture shape="tall" on={on} />
       <div className="hm-park-words">
         <SectionBar label="Sports home" items={tabs} />
-        <h1>{down ? 'The scores aren’t loading' : headline(board.data?.sports)}</h1>
-        <p>{down ? 'ESPN isn’t answering right now. Every sport is still open below.' : 'Live scores, teams, players and Pick’em across seven sports. Where the lights are on, there’s play today.'}</p>
+        <div className="hm-hello">
+          <h1>{down ? 'The scores aren’t loading' : headline(board.data?.sports)}</h1>
+          <p>{down ? 'ESPN isn’t answering right now. Every sport is still open below.' : 'Live scores, teams, players and Pick’em across seven sports. Where the lights are on, there’s play today.'}</p>
+        </div>
       </div>
       <nav aria-label="Pick a sport" className="hm-grounds">
         {SPORT_INFO.map((s) => {

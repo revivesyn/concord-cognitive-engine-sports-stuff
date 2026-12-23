@@ -18,8 +18,8 @@ const leagueOf = (sport: string, name: string) => { const s = SPORT_INFO.find((x
 /** ESPN's resizer, so a small picture isn't a big download. */
 const photoAt = (url: string, w: number, h: number) => url.replace(/^https:\/\/a\.espncdn\.com(\/photo\/.+)$/, `https://a.espncdn.com/combiner/i?img=$1&w=${w}&h=${h}&scale=crop`);
 function ago(iso: string): string {
-  const h = Math.floor((Date.now() - Date.parse(iso)) / 3_600_000);
-  return h < 1 ? 'Just now' : h < 24 ? `${h} ${h === 1 ? 'hour' : 'hours'} ago` : dayName(iso);
+  const m = Math.floor((Date.now() - Date.parse(iso)) / 60_000), h = Math.floor(m / 60);
+  return m < 2 ? 'Just now' : h < 1 ? `${m} minutes ago` : h < 24 ? `${h} ${h === 1 ? 'hour' : 'hours'} ago` : dayName(iso);
 }
 
 function StoryLink({ story, size }: { story: Story; size?: 'lead' | 'pair' }) {
@@ -61,9 +61,9 @@ function Runs({ runs, failed }: { runs: Run[]; failed: string[] }) {
         <ol className="hm-lanes">
           {runs.map((r) => (
             <li key={`${r.league}-${r.team.id}`} style={{ '--wins': r.wins, '--longest': longest } as CSSProperties}>
-              <Link href={teamHref(r.sport, r.league, r.team.id)}>
+              <Link href={teamHref(r.sport, r.league, r.team.id)} aria-label={`${[r.team.name, leagueOf(r.sport, r.leagueName), r.record].filter(Boolean).join(', ')}: ${r.wins} wins in a row`}>
                 <span className="hm-runner"><strong>{r.team.name}</strong><span>{[leagueOf(r.sport, r.leagueName), r.record].filter(Boolean).join(', ')}</span></span>
-                <span className="hm-lane"><span className="hm-strides" aria-hidden /><span className="hm-crest" aria-hidden><Logo side={{ logo: r.team.logo, abbrev: r.team.abbrev }} size={34} /></span><b>{r.wins}<span className="sr-only"> wins in a row</span></b></span>
+                <span className="hm-lane"><span className="hm-strides" aria-hidden /><span className="hm-crest" aria-hidden><Logo side={{ logo: r.team.logo, abbrev: r.team.abbrev }} size={34} /></span><b>{r.wins}</b></span>
               </Link>
             </li>
           ))}

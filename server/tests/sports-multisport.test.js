@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import registerSportsActions from "../domains/sports.js";
 import { clearExternalFetchCache } from "../lib/external-fetch.js";
-import { clearEspnCache } from "../lib/sports/espn-client.js";
+import { clearEspnCache, readSchedule } from "../lib/sports/espn-client.js";
 import { listSports, getSport, findLeague, registerSport, unregisterSport } from "../lib/sports/registry.js";
 import { __setPublicFetchTestTransport } from "../lib/public-fetch.js";
 
@@ -447,6 +447,8 @@ describe("the player pictured for a side", () => {
     assert.deepEqual(await star(pro("basketball", "scheduled", c)), { id: "1", name: "P. 1", photo: "https://a.espncdn.com/i/headshots/x/1.png", line: "25.1 points a game" });
     assert.equal((await star(pro("basketball", "live", { leaders: [board("points", "1", who("1"))] }))).line, "1 point");
     assert.equal((await star(pro("hockey", "scheduled", { leaders: [board("points", "44", who("2"))] }))).line, "44 points this season");
+    // Hockey team schedules send one object here, not a list; it must not take the whole league down.
+    assert.equal(await star(pro("hockey", "scheduled", { leaders: board("rating", "2.2", who("2")) })), null);
     assert.equal((await star(pro("football", "scheduled", { leaders: [board("passingLeader", "241/355, 2852 YDS, 19 TD", who("3"))] }))).line, "2,852 passing yards this season");
   });
   it("never gives a side the other side's player", async () => {
@@ -459,6 +461,16 @@ describe("the player pictured for a side", () => {
     assert.equal(await star(pro("soccer", "scheduled", { leaders: [board("goals", "9", who("1"))] })), null);
     assert.equal(await star(pro("basketball", "scheduled")), null);
     assert.equal((await star(pro("basketball", "scheduled", { leaders: [board("points", "9", { ...who("1"), headshot: "https://elsewhere.example/x.png" })] }))).photo, null);
+  });
+});
+
+describe("a followed team's next game", () => {
+  it("asks for soccer fixtures by name, since the plain schedule holds only results", async () => {
+    espn([]);
+    await readSchedule(findLeague("eng.1"), "359");
+    await readSchedule(findLeague("nhl"), "7");
+    assert.match(urls[0], /teams\/359\/schedule\?fixture=true$/);
+    assert.match(urls[1], /teams\/7\/schedule$/);
   });
 });
 

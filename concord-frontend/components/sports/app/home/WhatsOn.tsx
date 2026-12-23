@@ -20,7 +20,7 @@ import { sized } from '../team/pieces';
 import type { AllScoresResult, Side, SportEvent } from '../types';
 import { eventName, floorColors, runningOrder, useAllScores } from './front';
 
-const MOST = 8;
+const MOST = 6;
 const started = (e: SportEvent) => e.state === 'live' || e.state === 'final';
 const league = (e: SportEvent) => { const s = sportById(e.sport); return s ? leagueLabel(s, { name: e.leagueName }) : e.leagueName; };
 

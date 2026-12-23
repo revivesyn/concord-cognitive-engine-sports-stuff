@@ -4,7 +4,9 @@
 // the game, under the same names, so the words say which. A side ESPN names
 // nobody for has no star; nobody is picked for it.
 const one = (n, word) => `${n} ${word}${String(n) === "1" ? "" : "s"}`;
-const lead = (list, name) => (list || []).find((x) => name.test(x.name || ""))?.leaders?.[0];
+// Team schedules send a lone object where the scoreboard sends a list.
+const many = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+const lead = (list, name) => many(list).find((x) => name.test(x.name || ""))?.leaders?.[0];
 const thousands = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, ",");
 
 const PICKS = {
@@ -19,16 +21,16 @@ const PICKS = {
   football(c, comp, before) {
     for (const [kind, name] of [["passing", /^passing/], ["rushing", /^rushing/], ["receiving", /^receiving/]]) {
       // Once a game starts ESPN names one player for both teams together, so check whose he is.
-      const l = lead(c.leaders, name) || (comp.leaders || []).find((x) => name.test(x.name || ""))?.leaders?.find((x) => String(x.team?.id ?? x.athlete?.team?.id) === String(c.team?.id));
+      const l = lead(c.leaders, name) || many(comp.leaders).find((x) => name.test(x.name || ""))?.leaders?.find((x) => String(x.team?.id ?? x.athlete?.team?.id) === String(c.team?.id));
       const yards = /(-?\d[\d,]*) YDS/.exec(l?.displayValue || "")?.[1];
       if (l?.athlete && yards) return { who: l.athlete, line: `${thousands(yards.replaceAll(",", ""))} ${kind} yards${before ? " this season" : ""}` };
     }
     return null;
   },
   baseball(c, _comp, before) {
-    if (before) { const p = (c.probables || []).find((x) => x.name === "probableStartingPitcher"); return p && { who: p.athlete, line: "Starting pitcher" }; }
+    if (before) { const p = many(c.probables).find((x) => x.name === "probableStartingPitcher"); return p && { who: p.athlete, line: "Starting pitcher" }; }
     // ESPN files some of these under the wrong side.
-    const l = (c.leaders || []).filter((x) => x.name === "MLBRating").map((x) => x.leaders?.[0]).find((x) => String(x?.athlete?.team?.id) === String(c.team?.id));
+    const l = many(c.leaders).filter((x) => x.name === "MLBRating").map((x) => x.leaders?.[0]).find((x) => String(x?.athlete?.team?.id) === String(c.team?.id));
     return l && { who: l.athlete, line: l.displayValue || null };
   },
 };
