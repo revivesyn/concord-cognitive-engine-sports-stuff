@@ -42,7 +42,8 @@ function shapeSide(c, showScore, star) {
   return {
     id: t.id != null ? String(t.id) : null,
     name: t.displayName || t.name || "To be decided",
-    short: t.shortDisplayName || t.name || t.abbreviation || "TBD",
+    // A game's own page has no shortDisplayName: a college's is under nickname there, and name is the mascot.
+    short: t.shortDisplayName || t.nickname || t.name || t.abbreviation || "TBD",
     abbrev: t.abbreviation || null,
     color: hex(t.color), alt: hex(t.alternateColor),
     logo: t.logo || t.logos?.[0]?.href || null,

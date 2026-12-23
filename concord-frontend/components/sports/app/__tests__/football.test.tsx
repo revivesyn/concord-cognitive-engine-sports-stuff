@@ -23,7 +23,9 @@ import { board, gamePage } from './espn';
 const sport = sportById('football')!;
 const show = (ui: React.ReactElement) => render(<FollowsProvider>{ui}</FollowsProvider>);
 const week = (extra: Partial<Board<FootballDetail>> = {}): Board<FootballDetail> => ({
-  ...board<FootballDetail>('nfl-board-week', 'nfl'), week: 15, weekKey: '2026-2-15', byes: ['Jets'],
+  ...board<FootballDetail>('nfl-board-week', 'nfl'), week: 15, weekKey: '2026-2-15', byes: ['Cowboys', 'Cardinals'],
+  // One still to come, one played and one on now: real games, from two boards.
+  events: (([now, next], [, played]) => [next, played, now])(board<FootballDetail>('ncaaf-board-live', 'ncaaf').events, board<FootballDetail>('nfl-board-week', 'nfl').events),
   weeks: [
     { key: '2026-2-14', label: 'Week 14', part: 'Regular Season', dates: 'Dec 9-15' },
     { key: '2026-2-15', label: 'Week 15', part: 'Regular Season', dates: 'Dec 16-22' },
@@ -39,13 +41,13 @@ describe('the football board', () => {
   it('scores by quarter, puts the ball on the field and says it in words', async () => {
     reply('sport-board', week());
     show(<FootballBoard sport={sport} league="nfl" date={null} />);
-    const table = await screen.findByRole('table', { name: /Buffalo Bills at Kansas City Chiefs/ });
-    expect(cells(within(table).getAllByRole('row')[1])).toEqual(['7', '3', '7', '', '17']);
-    expect(screen.getByRole('img', { name: 'The ball is on the field: Bills ball, 3rd & 4 at KC 22' })).toBeInTheDocument();
-    expect(screen.getByText('Timeouts left: BUF 3, KC 2')).toBeInTheDocument();
-    expect(screen.getByText('Rushing: I. Pacheco (KC) 14 CAR, 71 YDS, 1 TD')).toBeInTheDocument();
-    expect(screen.getByText(/^Passing this season: J. Love/)).toBeInTheDocument();
-    expect(screen.getByText('Not playing this week: Jets')).toBeInTheDocument();
+    const table = await screen.findByRole('table', { name: /Louisiana Ragin' Cajuns at Jacksonville State Gamecocks/ });
+    expect(cells(within(table).getAllByRole('row')[1])).toEqual(['7', '0', '', '', '7']);
+    expect(screen.getByRole('img', { name: 'The ball is on the field: Louisiana ball, 3rd & Goal at JXST 1' })).toBeInTheDocument();
+    expect(screen.getByText('Timeouts left: UL 3, JXST 3')).toBeInTheDocument();
+    expect(screen.getByText('Rushing: S. Blanco (UL) 9 CAR, 36 YDS')).toBeInTheDocument();
+    expect(screen.getByText(/^Passing this season: O. McCown/)).toBeInTheDocument();
+    expect(screen.getByText('Not playing this week: Cowboys, Cardinals')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /game page/ })).toHaveLength(3);
   });
 
@@ -117,27 +119,27 @@ describe('the field', () => {
   });
   it('says midfield and leaves out what isn’t known', () => {
     const e = week().events.find((x) => x.state === 'live')!;
-    expect(situationWords(e, s({ possession: 'home', down: '1st & 10', spotText: '50' }))).toBe('Chiefs ball, 1st & 10 at midfield');
+    expect(situationWords(e, s({ possession: 'home', down: '1st & 10', spotText: '50' }))).toBe('Jax State ball, 1st & 10 at midfield');
     expect(situationWords(e, s({ spotText: 'KC 35' }))).toBe('on KC 35');
     expect(situationWords(e, s({}))).toBe('');
   });
 });
 
 describe('the football game page', () => {
-  const open = async (page = gamePage<FootballPage>('nfl-summary-live', 'nfl')) => {
+  const open = async (page = gamePage<FootballPage>('ncaaf-summary-live', 'ncaaf')) => {
     reply('sport-event', page);
-    show(<FootballGame sport={sport} league="nfl" eventId="401770001" />);
+    show(<FootballGame sport={sport} league="ncaaf" eventId="401874412" />);
     await screen.findByRole('heading', { name: 'Box score' });
   };
 
   it('has scoring plays, drives, team stats and each kind of player line', async () => {
     await open();
-    expect(screen.getByText('Harrison Butker 41 Yd Field Goal')).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: 'Passing' })).toHaveTextContent('Josh Allen');
-    fireEvent.click(within(screen.getByRole('group', { name: 'Team' })).getByRole('button', { name: 'Chiefs' }));
-    expect(screen.getByRole('table', { name: 'Passing' })).toHaveTextContent('Patrick Mahomes');
+    expect(screen.getByText('G. Rippa 25 yd FG GOOD')).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Passing' })).toHaveTextContent('Lunch Winfield');
+    fireEvent.click(within(screen.getByRole('group', { name: 'Team' })).getByRole('button', { name: 'Jax State' }));
+    expect(screen.getByRole('table', { name: 'Passing' })).toHaveTextContent('Jack Moran');
     expect(screen.getByRole('table', { name: 'Team stats' })).toHaveTextContent('Time of possession');
-    expect(screen.getByRole('img', { name: /Bills ball, 3rd & 4 at KC 22/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Louisiana ball, 3rd & Goal at JXST 1/ })).toBeInTheDocument();
     expect(screen.getByText('Last play:')).toBeInTheDocument();
   });
 
@@ -152,9 +154,9 @@ describe('the football game page', () => {
   });
 
   it('says when one team has no box score', async () => {
-    const p = gamePage<FootballPage>('nfl-summary-live', 'nfl');
+    const p = gamePage<FootballPage>('ncaaf-summary-live', 'ncaaf');
     await open({ ...p, box: { ...p.box, away: null }, drives: p.drives.map((d) => ({ ...d, scored: false })) });
-    expect(screen.getByText('ESPN has no box score for Buffalo Bills yet.')).toBeInTheDocument();
+    expect(screen.getByText('ESPN has no box score for Louisiana Ragin\' Cajuns yet.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Scoring drives only' }));
     expect(screen.getByText('No scoring drives yet.')).toBeInTheDocument();
   });

@@ -1,5 +1,5 @@
 // Football: the week's board, the ball on the field, drives and box scores.
-// The NFL replies here are built by hand (see _note in each fixture).
+// Real ESPN replies, trimmed: an NFL week, and a college bowl recorded while it was being played.
 
 import { describe, it, before, beforeEach } from "node:test";
 import assert from "node:assert/strict";
@@ -21,15 +21,19 @@ before(() => registerSportsActions((_d, name, fn) => ACTIONS.set(name, fn)));
 beforeEach(() => { clearExternalFetchCache(); clearEspnCache(); });
 
 const boardOf = async (raw, params = {}) => { espn(raw); const r = await call("sport-board", { league: "nfl", ...params }); assert.equal(r.ok, true, r.error); return r.result; };
+const LIVE = "401874412";
+const liveBoard = (raw = fx("ncaaf-board-live")) => boardOf(raw, { league: "ncaaf" });
 const game = (b, id) => b.events.find((e) => e.id === id);
 
 describe("the football board", () => {
   it("lists the season's weeks, which one this is, and who's off", async () => {
     const b = await boardOf(fx("nfl-board-week"));
-    assert.equal(b.weekKey, "2026-2-15");
-    assert.deepEqual(b.weeks.map((w) => w.key), ["2026-1-1", "2026-2-14", "2026-2-15", "2026-2-16", "2026-3-1"]);
-    assert.deepEqual(b.weeks.at(-1), { key: "2026-3-1", label: "Wild Card", part: "Postseason", dates: "Jan 13-19" });
-    assert.deepEqual(b.byes, ["Jets"]);
+    assert.equal(b.weekKey, "2026-2-14");
+    // Four preseason weeks, eighteen, and four rounds of playoffs. ESPN's "Off Season" has none.
+    assert.equal(b.weeks.length, 26);
+    assert.deepEqual([b.weeks[0].key, b.weeks[4].key, b.weeks[21].key], ["2026-1-1", "2026-2-1", "2026-2-18"]);
+    assert.deepEqual(b.weeks.at(-1), { key: "2026-3-4", label: "Super Bowl", part: "Postseason", dates: "Feb 3-15" });
+    assert.deepEqual(b.byes, ["Cowboys", "Cardinals"]);
   });
 
   it("asks ESPN for the week it's given, and ignores anything that isn't one", async () => {
@@ -62,39 +66,43 @@ describe("the football board", () => {
   it("a reply without a calendar still gives the games", async () => {
     const raw = fx("nfl-board-week"); delete raw.leagues; delete raw.season; delete raw.week;
     const b = await boardOf(raw);
-    assert.deepEqual([b.weeks, b.weekKey, b.byes, b.events.length], [[], null, [], 3]);
+    assert.deepEqual([b.weeks, b.weekKey, b.byes, b.events.length], [[], null, [], 2]);
   });
 
   it("a live game has the ball, the down, timeouts and the last play", async () => {
-    const g = game(await boardOf(fx("nfl-board-week")), "401770001");
-    assert.deepEqual(g.detail.away, [7, 3, 7, null]);
+    const g = game(await liveBoard(), LIVE);
+    assert.deepEqual([g.detail.away, g.detail.home], [[7, 0, null, null], [3, 0, null, null]]);
     assert.deepEqual(g.detail.situation, {
-      possession: "away", down: "3rd & 4", toGo: 4, spotText: "KC 22", spot: { side: "home", yard: 22 }, redZone: false,
-      timeouts: { away: 3, home: 2 }, lastPlay: "J.Cook left tackle to KC 22 for 6 yards.",
+      possession: "away", down: "3rd & Goal", toGo: 1, spotText: "JXST 1", spot: { side: "home", yard: 1 }, redZone: true,
+      timeouts: { away: 3, home: 3 }, lastPlay: "(12:10) No Huddle-Shotgun #24 S.Blanco rush middle for 1 yard gain to the Jax St01 (#29 J.Allison; #8 J.Brooks)",
     });
-    assert.deepEqual(g.detail.leaders.map((l) => [l.kind, l.side, l.name]), [["passing", "away", "J. Allen"], ["rushing", "home", "I. Pacheco"], ["receiving", "home", "T. Kelce"]]);
+    assert.deepEqual(g.detail.leaders.map((l) => [l.kind, l.side, l.name]), [["passing", "away", "L. Winfield"], ["rushing", "away", "S. Blanco"], ["receiving", "away", "L. Strother"]]);
   });
 
   it("halftime and a finished game have no ball on the field, and overtime gets a column", async () => {
-    const raw = fx("nfl-board-week");
-    Object.assign(raw.events[2].status.type, { name: "STATUS_HALFTIME", shortDetail: "Halftime" });
-    const b = await boardOf(raw);
-    assert.equal(game(b, "401770001").detail.situation, null);
-    const f = game(b, "401770002");
+    const raw = fx("ncaaf-board-live");
+    Object.assign(raw.events[0].status.type, { name: "STATUS_HALFTIME", shortDetail: "Halftime" });
+    assert.equal(game(await liveBoard(raw), LIVE).detail.situation, null);
+    clearEspnCache(); clearExternalFetchCache();
+    const f = game(await boardOf(fx("nfl-board-week")), "401873113");
     assert.equal(f.detail.situation, null);
     assert.deepEqual(f.detail.periods, ["1", "2", "3", "4", "OT"]);
-    assert.equal(f.away.winner, true);
+    assert.deepEqual([f.detail.away.at(-1), f.detail.home.at(-1), f.home.winner], [0, 3, true]);
   });
 
   it("a kickoff has no down, rather than a made-up one", async () => {
-    const raw = fx("nfl-board-week");
-    raw.events[2].competitions[0].situation = { down: 0, distance: 10, possession: "12", lastPlay: { text: "Kickoff" } };
-    const s = game(await boardOf(raw), "401770001").detail.situation;
+    const raw = fx("ncaaf-board-live");
+    raw.events[0].competitions[0].situation = { down: 0, distance: 10, possession: "55", lastPlay: { text: "Kickoff" } };
+    const s = game(await liveBoard(raw), LIVE).detail.situation;
     assert.deepEqual([s.possession, s.down, s.toGo, s.spot, s.timeouts], ["home", null, null, null, null]);
   });
 
   it("betting lines never leave the server", async () => {
-    assert.doesNotMatch(JSON.stringify(await boardOf(fx("nfl-board-week"))), /3\.5|odds/i);
+    const raw = fx("ncaaf-board-live");
+    const { details, overUnder } = raw.events[1].competitions[0].odds[0];
+    const sent = JSON.stringify(await liveBoard(raw));
+    assert.ok(details && overUnder);
+    for (const line of [details, `${overUnder}`, "odds", "overUnder"]) assert.ok(!sent.includes(line), line);
   });
 });
 
@@ -116,34 +124,47 @@ describe("where the ball is", () => {
 });
 
 describe("the football game page", () => {
-  const page = async (raw = fx("nfl-summary-live")) => { espn(raw); const r = await call("sport-event", { league: "nfl", eventId: "401770001" }); assert.equal(r.ok, true, r.error); return r.result; };
+  const page = async (raw = fx("ncaaf-summary-live")) => { espn(raw); const r = await call("sport-event", { league: "ncaaf", eventId: LIVE }); assert.equal(r.ok, true, r.error); return r.result; };
 
   it("has drives by team, scoring plays, team stats and a table per kind of player line", async () => {
     const p = await page();
-    assert.deepEqual(p.drives.map((d) => [d.side, d.result, d.scored]), [["away", "Touchdown", true], ["home", "Punt", false], ["away", null, false]]);
-    assert.equal(p.drives[0].plays[1].down, "2nd & 7 at KC 12");
+    assert.deepEqual(p.drives.map((d) => [d.side, d.result, d.scored]), [["home", "Punt", false], ["away", "Touchdown", true], ["away", null, false]]);
+    assert.equal(p.drives[1].plays.at(-1).down, "1st & Goal at JXST 5");
+    // A kickoff has no down of its own.
+    assert.equal(p.drives[0].plays[0].down, null);
     assert.deepEqual(p.scoring.map((s) => [s.side, s.kind, s.away, s.home]), [["away", "Touchdown", 7, 0], ["home", "Field Goal", 7, 3]]);
-    assert.deepEqual(p.teamStats[0], { label: "First downs", away: "16", home: "15" });
-    // Nobody fumbled, so there's no fumbles table.
-    assert.deepEqual(p.box.away.map((t) => t.name), ["Passing", "Rushing"]);
-    assert.equal(p.box.home[0].table.players[0].name, "Patrick Mahomes");
-    assert.equal(p.attendance, 73426);
-    assert.doesNotMatch(JSON.stringify(p), /3\.5|odds|pickcenter/i);
+    assert.deepEqual(p.teamStats[0], { label: "First downs", away: "8", home: "3" });
+    // Nobody fumbled and only one side has an interception, so there are no empty tables for them.
+    assert.deepEqual(p.box.away.map((t) => t.name), ["Passing", "Rushing", "Receiving", "Defense", "Kicking", "Punt returns"]);
+    assert.deepEqual(p.box.home.map((t) => t.name), ["Passing", "Rushing", "Receiving", "Defense", "Interceptions", "Kicking", "Punting"]);
+    assert.equal(p.box.home[0].table.players[0].name, "Jack Moran");
+    assert.equal(p.attendance, null);
+  });
+
+  it("calls a college by the same name as the scores do, not by its mascot", async () => {
+    const g = game(await liveBoard(), LIVE), e = (await page()).event;
+    assert.deepEqual([e.away.short, e.home.short], ["Louisiana", "Jax State"]);
+    assert.deepEqual([e.away.short, e.home.short], [g.away.short, g.home.short]);
+  });
+
+  it("betting lines never leave the server", async () => {
+    const raw = { ...fx("ncaaf-summary-live"), pickcenter: [{ details: "UL -97.5" }], odds: [{ spread: -97.5 }] };
+    assert.doesNotMatch(JSON.stringify(await page(raw)), /97\.5|odds|pickcenter/i);
   });
 
   it("works out the situation from the last play when ESPN leaves it off this page", async () => {
     const s = (await page()).event.detail.situation;
-    assert.deepEqual([s.possession, s.down, s.spot, s.timeouts], ["away", "3rd & 4", { side: "home", yard: 22 }, null]);
+    assert.deepEqual([s.possession, s.down, s.spot, s.timeouts], ["away", "3rd & Goal", { side: "home", yard: 1 }, null]);
   });
 
   it("the drive in progress isn't listed twice once ESPN also files it as finished", async () => {
-    const raw = fx("nfl-summary-live");
+    const raw = fx("ncaaf-summary-live");
     raw.drives.previous.push(raw.drives.current);
     assert.equal((await page(raw)).drives.length, 3);
   });
 
   it("a game that hasn't started opens with nothing invented", async () => {
-    const raw = fx("nfl-summary-live");
+    const raw = fx("ncaaf-summary-live");
     Object.assign(raw.header.competitions[0].status, { period: 0, type: { name: "STATUS_SCHEDULED", state: "pre" } });
     for (const k of ["drives", "scoringPlays", "boxscore"]) delete raw[k];
     const p = await page(raw);

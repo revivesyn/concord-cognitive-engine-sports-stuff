@@ -19,7 +19,7 @@ Every sport below has its own scoreboard and event pages, checked against real E
 ## Still to check during a live game
 
 Those checks were on finished and upcoming events. These need a game in progress:
-- **Football:** possession, down, red zone, timeouts, last play, halftime and kickoffs. Until then `nfl-board-week.json` and `nfl-summary-live.json` in `server/tests/fixtures/sports-espn/` are built by hand, and each has a `_note` saying so. Replace them with trimmed real replies.
+- **Football:** checked through a college bowl on 2026-12-23 (score, clock, possession, down, goal to go, red zone, timeouts, last play, kickoffs, touchdowns, turnovers and halftime all matched ESPN, 15 to 25 seconds behind). Not yet watched: an NFL game.
 - **Hockey and soccer:** the clock, power plays and stoppage time. The next NHL and Premier League games are on 2026-12-26.
 - **Tennis and golf:** a match or round in progress. Both start again in January 2027.
 

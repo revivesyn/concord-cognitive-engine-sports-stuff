@@ -1,5 +1,5 @@
 {
- "_note": "Built by hand to ESPN's published field names, not recorded: ESPN can't be reached where these tests were written. The games and numbers are invented.",
+ "_note": "ESPN, NFL scoreboard for week 14 of 2026, read 2026-12-23. Trimmed to two games and the fields used.",
  "leagues": [
   {
    "id": "28",
@@ -16,8 +16,32 @@
        "alternateLabel": "Hall of Fame Weekend",
        "detail": "Aug 6-12",
        "value": "1",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
+       "startDate": "2026-08-06T07:00Z",
+       "endDate": "2026-08-13T06:59Z"
+      },
+      {
+       "label": "Preseason Week 1",
+       "alternateLabel": "Preseason Week 1",
+       "detail": "Aug 13-19",
+       "value": "2",
+       "startDate": "2026-08-13T07:00Z",
+       "endDate": "2026-08-20T06:59Z"
+      },
+      {
+       "label": "Preseason Week 2",
+       "alternateLabel": "Preseason Week 2",
+       "detail": "Aug 20-26",
+       "value": "3",
+       "startDate": "2026-08-20T07:00Z",
+       "endDate": "2026-08-27T06:59Z"
+      },
+      {
+       "label": "Preseason Week 3",
+       "alternateLabel": "Preseason Week 3",
+       "detail": "Aug 27-Sep 5",
+       "value": "4",
+       "startDate": "2026-08-27T07:00Z",
+       "endDate": "2026-09-06T06:59Z"
       }
      ]
     },
@@ -26,28 +50,148 @@
      "value": "2",
      "entries": [
       {
+       "label": "Week 1",
+       "alternateLabel": "Week 1",
+       "detail": "Sep 6-15",
+       "value": "1",
+       "startDate": "2026-09-06T07:00Z",
+       "endDate": "2026-09-16T06:59Z"
+      },
+      {
+       "label": "Week 2",
+       "alternateLabel": "Week 2",
+       "detail": "Sep 16-22",
+       "value": "2",
+       "startDate": "2026-09-16T07:00Z",
+       "endDate": "2026-09-23T06:59Z"
+      },
+      {
+       "label": "Week 3",
+       "alternateLabel": "Week 3",
+       "detail": "Sep 23-29",
+       "value": "3",
+       "startDate": "2026-09-23T07:00Z",
+       "endDate": "2026-09-30T06:59Z"
+      },
+      {
+       "label": "Week 4",
+       "alternateLabel": "Week 4",
+       "detail": "Sep 30-Oct 6",
+       "value": "4",
+       "startDate": "2026-09-30T07:00Z",
+       "endDate": "2026-10-07T06:59Z"
+      },
+      {
+       "label": "Week 5",
+       "alternateLabel": "Week 5",
+       "detail": "Oct 7-13",
+       "value": "5",
+       "startDate": "2026-10-07T07:00Z",
+       "endDate": "2026-10-14T06:59Z"
+      },
+      {
+       "label": "Week 6",
+       "alternateLabel": "Week 6",
+       "detail": "Oct 14-20",
+       "value": "6",
+       "startDate": "2026-10-14T07:00Z",
+       "endDate": "2026-10-21T06:59Z"
+      },
+      {
+       "label": "Week 7",
+       "alternateLabel": "Week 7",
+       "detail": "Oct 21-27",
+       "value": "7",
+       "startDate": "2026-10-21T07:00Z",
+       "endDate": "2026-10-28T06:59Z"
+      },
+      {
+       "label": "Week 8",
+       "alternateLabel": "Week 8",
+       "detail": "Oct 28-Nov 3",
+       "value": "8",
+       "startDate": "2026-10-28T07:00Z",
+       "endDate": "2026-11-04T07:59Z"
+      },
+      {
+       "label": "Week 9",
+       "alternateLabel": "Week 9",
+       "detail": "Nov 4-10",
+       "value": "9",
+       "startDate": "2026-11-04T08:00Z",
+       "endDate": "2026-11-11T07:59Z"
+      },
+      {
+       "label": "Week 10",
+       "alternateLabel": "Week 10",
+       "detail": "Nov 11-17",
+       "value": "10",
+       "startDate": "2026-11-11T08:00Z",
+       "endDate": "2026-11-18T07:59Z"
+      },
+      {
+       "label": "Week 11",
+       "alternateLabel": "Week 11",
+       "detail": "Nov 18-24",
+       "value": "11",
+       "startDate": "2026-11-18T08:00Z",
+       "endDate": "2026-11-25T07:59Z"
+      },
+      {
+       "label": "Week 12",
+       "alternateLabel": "Week 12",
+       "detail": "Nov 25-Dec 1",
+       "value": "12",
+       "startDate": "2026-11-25T08:00Z",
+       "endDate": "2026-12-02T07:59Z"
+      },
+      {
+       "label": "Week 13",
+       "alternateLabel": "Week 13",
+       "detail": "Dec 2-8",
+       "value": "13",
+       "startDate": "2026-12-02T08:00Z",
+       "endDate": "2026-12-09T07:59Z"
+      },
+      {
        "label": "Week 14",
        "alternateLabel": "Week 14",
        "detail": "Dec 9-15",
        "value": "14",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
+       "startDate": "2026-12-09T08:00Z",
+       "endDate": "2026-12-16T07:59Z"
       },
       {
        "label": "Week 15",
        "alternateLabel": "Week 15",
        "detail": "Dec 16-22",
        "value": "15",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
+       "startDate": "2026-12-16T08:00Z",
+       "endDate": "2026-12-23T07:59Z"
       },
       {
        "label": "Week 16",
        "alternateLabel": "Week 16",
        "detail": "Dec 23-29",
        "value": "16",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
+       "startDate": "2026-12-23T08:00Z",
+       "endDate": "2026-12-30T07:59Z"
+      },
+      {
+       "label": "Week 17",
+       "alternateLabel": "Week 17",
+       "detail": "Dec 30-Jan 5",
+       "value": "17",
+       "startDate": "2026-12-30T08:00Z",
+       "endDate": "2027-01-06T07:59Z"
+      },
+      {
+       "label": "Week 18",
+       "alternateLabel": "Week 18",
+       "detail": "Jan 6-12",
+       "value": "18",
+       "startDate": "2027-01-06T08:00Z",
+       "endDate": "2027-01-13T07:59Z"
       }
      ]
     },
@@ -60,24 +204,38 @@
        "alternateLabel": "Wild Card",
        "detail": "Jan 13-19",
        "value": "1",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
+       "startDate": "2027-01-13T08:00Z",
+       "endDate": "2027-01-20T07:59Z"
+      },
+      {
+       "label": "Divisional Round",
+       "alternateLabel": "Divisional Round",
+       "detail": "Jan 20-26",
+       "value": "2",
+       "startDate": "2027-01-20T08:00Z",
+       "endDate": "2027-01-27T07:59Z"
+      },
+      {
+       "label": "Conference Championships",
+       "alternateLabel": "Conference Championship",
+       "detail": "Jan 27-Feb 2",
+       "value": "3",
+       "startDate": "2027-01-27T08:00Z",
+       "endDate": "2027-02-03T07:59Z"
+      },
+      {
+       "label": "Super Bowl",
+       "alternateLabel": "Super Bowl",
+       "detail": "Feb 3-15",
+       "value": "4",
+       "startDate": "2027-02-03T08:00Z",
+       "endDate": "2027-02-16T07:59Z"
       }
      ]
     },
     {
      "label": "Off Season",
-     "value": "4",
-     "entries": [
-      {
-       "label": "Week 1",
-       "alternateLabel": "Week 1",
-       "detail": "Feb 18-Aug 1",
-       "value": "1",
-       "startDate": "2026-09-09T07:00Z",
-       "endDate": "2026-09-16T06:59Z"
-      }
-     ]
+     "value": "4"
     }
    ]
   }
@@ -87,137 +245,34 @@
   "year": 2026
  },
  "week": {
-  "number": 15,
+  "number": 14,
   "teamsOnBye": [
    {
-    "id": "9",
-    "displayName": "New York Jets",
-    "shortDisplayName": "Jets",
-    "name": "Packers",
-    "abbreviation": "GB",
-    "color": "204e32",
-    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png"
+    "id": "6",
+    "displayName": "Dallas Cowboys",
+    "shortDisplayName": "Cowboys",
+    "name": "Cowboys",
+    "location": "Dallas",
+    "abbreviation": "DAL",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png"
+   },
+   {
+    "id": "22",
+    "displayName": "Arizona Cardinals",
+    "shortDisplayName": "Cardinals",
+    "name": "Cardinals",
+    "location": "Arizona",
+    "abbreviation": "ARI",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png"
    }
   ]
  },
  "events": [
   {
-   "id": "401770003",
-   "date": "2026-12-22T01:15Z",
-   "name": "x",
-   "status": {
-    "displayClock": "0:00",
-    "period": 0,
-    "type": {
-     "name": "STATUS_SCHEDULED",
-     "state": "pre",
-     "completed": false,
-     "description": "12/21 - 8:15 PM EST",
-     "shortDetail": "12/21 - 8:15 PM EST"
-    }
-   },
-   "competitions": [
-    {
-     "id": "401770003",
-     "date": "2026-12-22T01:15Z",
-     "competitors": [
-      {
-       "id": "3",
-       "homeAway": "home",
-       "team": {
-        "id": "3",
-        "displayName": "Chicago Bears",
-        "shortDisplayName": "Bears",
-        "name": "Bears",
-        "abbreviation": "CHI",
-        "color": "0b1c3a",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png"
-       },
-       "score": "0",
-       "linescores": [],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "7-7"
-        }
-       ]
-      },
-      {
-       "id": "9",
-       "homeAway": "away",
-       "team": {
-        "id": "9",
-        "displayName": "Green Bay Packers",
-        "shortDisplayName": "Packers",
-        "name": "Packers",
-        "abbreviation": "GB",
-        "color": "204e32",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png"
-       },
-       "score": "0",
-       "linescores": [],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "9-5"
-        }
-       ]
-      }
-     ],
-     "status": {
-      "displayClock": "0:00",
-      "period": 0,
-      "type": {
-       "name": "STATUS_SCHEDULED",
-       "state": "pre",
-       "completed": false,
-       "description": "12/21 - 8:15 PM EST",
-       "shortDetail": "12/21 - 8:15 PM EST"
-      }
-     },
-     "leaders": [
-      {
-       "name": "passingYards",
-       "displayName": "passingYards",
-       "leaders": [
-        {
-         "displayValue": "3301 YDS, 27 TD",
-         "athlete": {
-          "id": "1",
-          "displayName": "J. Love",
-          "shortName": "J. Love",
-          "team": {
-           "id": "9"
-          }
-         },
-         "team": {
-          "id": "9"
-         }
-        }
-       ]
-      }
-     ],
-     "venue": {
-      "fullName": "Soldier Field",
-      "address": {
-       "city": "City"
-      }
-     },
-     "broadcast": "ESPN",
-     "odds": [
-      {
-       "details": "KC -3.5"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "401770002",
-   "date": "2026-12-18T01:15Z",
-   "name": "x",
+   "id": "401873113",
+   "date": "2026-12-13T18:00Z",
+   "name": "Houston Texans at Washington Commanders",
+   "shortName": "HOU @ WSH",
    "status": {
     "displayClock": "0:00",
     "period": 5,
@@ -225,94 +280,18 @@
      "name": "STATUS_FINAL",
      "state": "post",
      "completed": true,
-     "description": "Final/OT",
+     "description": "Final",
      "shortDetail": "Final/OT"
     }
    },
    "competitions": [
     {
-     "id": "401770002",
-     "date": "2026-12-18T01:15Z",
-     "competitors": [
-      {
-       "id": "21",
-       "homeAway": "home",
-       "team": {
-        "id": "21",
-        "displayName": "Philadelphia Eagles",
-        "shortDisplayName": "Eagles",
-        "name": "Eagles",
-        "abbreviation": "PHI",
-        "color": "06424d",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png"
-       },
-       "score": "17",
-       "linescores": [
-        {
-         "value": 7
-        },
-        {
-         "value": 3
-        },
-        {
-         "value": 0
-        },
-        {
-         "value": 7
-        },
-        {
-         "value": 0
-        }
-       ],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "9-6"
-        }
-       ],
-       "winner": false
-      },
-      {
-       "id": "6",
-       "homeAway": "away",
-       "team": {
-        "id": "6",
-        "displayName": "Dallas Cowboys",
-        "shortDisplayName": "Cowboys",
-        "name": "Cowboys",
-        "abbreviation": "DAL",
-        "color": "002a5c",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png"
-       },
-       "score": "24",
-       "linescores": [
-        {
-         "value": 0
-        },
-        {
-         "value": 7
-        },
-        {
-         "value": 10
-        },
-        {
-         "value": 0
-        },
-        {
-         "value": 7
-        }
-       ],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "8-7"
-        }
-       ],
-       "winner": true
-      }
-     ],
+     "id": "401873113",
+     "date": "2026-12-13T18:00Z",
+     "attendance": 62581,
+     "neutralSite": false,
+     "timeValid": true,
+     "broadcast": "CBS",
      "status": {
       "displayClock": "0:00",
       "period": 5,
@@ -320,236 +299,412 @@
        "name": "STATUS_FINAL",
        "state": "post",
        "completed": true,
-       "description": "Final/OT",
+       "description": "Final",
        "shortDetail": "Final/OT"
       }
      },
-     "leaders": [
+     "competitors": [
       {
-       "name": "passingYards",
-       "displayName": "passingYards",
-       "leaders": [
+       "id": "28",
+       "homeAway": "home",
+       "score": "22",
+       "winner": true,
+       "linescores": [
         {
-         "displayValue": "28/41, 301 YDS, 3 TD",
-         "athlete": {
-          "id": "1",
-          "displayName": "D. Prescott",
-          "shortName": "D. Prescott",
-          "team": {
-           "id": "6"
-          }
-         },
-         "team": {
-          "id": "6"
-         }
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 1
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 2
+        },
+        {
+         "value": 7.0,
+         "displayValue": "7",
+         "period": 3
+        },
+        {
+         "value": 6.0,
+         "displayValue": "6",
+         "period": 4
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 5
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "team": {
+        "id": "28",
+        "displayName": "Washington Commanders",
+        "shortDisplayName": "Commanders",
+        "name": "Commanders",
+        "location": "Washington",
+        "abbreviation": "WSH",
+        "color": "5a1414",
+        "alternateColor": "ffb612",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png"
+       },
+       "records": [
+        {
+         "name": "overall",
+         "type": "total",
+         "summary": "6-6-1"
+        }
+       ]
+      },
+      {
+       "id": "34",
+       "homeAway": "away",
+       "score": "19",
+       "winner": false,
+       "linescores": [
+        {
+         "value": 7.0,
+         "displayValue": "7",
+         "period": 1
+        },
+        {
+         "value": 6.0,
+         "displayValue": "6",
+         "period": 2
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 3
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 4
+        },
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 5
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "team": {
+        "id": "34",
+        "displayName": "Houston Texans",
+        "shortDisplayName": "Texans",
+        "name": "Texans",
+        "location": "Houston",
+        "abbreviation": "HOU",
+        "color": "021018",
+        "alternateColor": "eb0028",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png"
+       },
+       "records": [
+        {
+         "name": "overall",
+         "type": "total",
+         "summary": "5-8"
         }
        ]
       }
      ],
      "venue": {
-      "fullName": "Lincoln Financial Field",
+      "fullName": "Northwest Stadium",
       "address": {
-       "city": "City"
+       "city": "Landover",
+       "state": "MD",
+       "country": "USA"
       }
      },
-     "broadcast": "Prime Video",
-     "odds": [
-      {
-       "details": "KC -3.5"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "401770001",
-   "date": "2026-12-20T21:25Z",
-   "name": "x",
-   "status": {
-    "displayClock": "8:12",
-    "period": 3,
-    "type": {
-     "name": "STATUS_IN_PROGRESS",
-     "state": "in",
-     "completed": false,
-     "description": "8:12 - 3rd",
-     "shortDetail": "8:12 - 3rd"
-    }
-   },
-   "competitions": [
-    {
-     "id": "401770001",
-     "date": "2026-12-20T21:25Z",
-     "competitors": [
-      {
-       "id": "12",
-       "homeAway": "home",
-       "team": {
-        "id": "12",
-        "displayName": "Kansas City Chiefs",
-        "shortDisplayName": "Chiefs",
-        "name": "Chiefs",
-        "abbreviation": "KC",
-        "color": "e31837",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png"
-       },
-       "score": "20",
-       "linescores": [
-        {
-         "value": 3
-        },
-        {
-         "value": 10
-        },
-        {
-         "value": 7
-        }
-       ],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "10-4"
-        }
-       ]
-      },
-      {
-       "id": "2",
-       "homeAway": "away",
-       "team": {
-        "id": "2",
-        "displayName": "Buffalo Bills",
-        "shortDisplayName": "Bills",
-        "name": "Bills",
-        "abbreviation": "BUF",
-        "color": "00338d",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png"
-       },
-       "score": "17",
-       "linescores": [
-        {
-         "value": 7
-        },
-        {
-         "value": 3
-        },
-        {
-         "value": 7
-        }
-       ],
-       "records": [
-        {
-         "name": "overall",
-         "type": "total",
-         "summary": "11-3"
-        }
-       ]
-      }
-     ],
-     "status": {
-      "displayClock": "8:12",
-      "period": 3,
-      "type": {
-       "name": "STATUS_IN_PROGRESS",
-       "state": "in",
-       "completed": false,
-       "description": "8:12 - 3rd",
-       "shortDetail": "8:12 - 3rd"
-      }
-     },
+     "notes": [],
      "leaders": [
       {
        "name": "passingYards",
-       "displayName": "passingYards",
+       "displayName": "Passing Leader",
        "leaders": [
         {
-         "displayValue": "19/27, 214 YDS, 2 TD",
+         "displayValue": "32/50, 254 YDS, 1 TD, 1 INT",
          "athlete": {
-          "id": "1",
-          "displayName": "J. Allen",
-          "shortName": "J. Allen",
+          "id": "4432577",
+          "displayName": "C.J. Stroud",
+          "shortName": "C.J. Stroud",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4432577.png",
+          "jersey": "7",
           "team": {
-           "id": "2"
+           "id": "34"
           }
          },
          "team": {
-          "id": "2"
+          "id": "34"
          }
         }
        ]
       },
       {
        "name": "rushingYards",
-       "displayName": "rushingYards",
+       "displayName": "Rushing Leader",
        "leaders": [
         {
-         "displayValue": "14 CAR, 71 YDS, 1 TD",
+         "displayValue": "17 CAR, 130 YDS",
          "athlete": {
-          "id": "1",
-          "displayName": "I. Pacheco",
-          "shortName": "I. Pacheco",
+          "id": "4575131",
+          "displayName": "Jacory Croskey-Merritt",
+          "shortName": "J. Croskey-Merritt",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4575131.png",
+          "jersey": "22",
           "team": {
-           "id": "12"
+           "id": "28"
           }
          },
          "team": {
-          "id": "12"
+          "id": "28"
          }
         }
        ]
       },
       {
        "name": "receivingYards",
-       "displayName": "receivingYards",
+       "displayName": "Receiving Leader",
        "leaders": [
         {
-         "displayValue": "6 REC, 82 YDS",
+         "displayValue": "7 REC, 83 YDS",
          "athlete": {
-          "id": "1",
-          "displayName": "T. Kelce",
-          "shortName": "T. Kelce",
+          "id": "4258173",
+          "displayName": "Nico Collins",
+          "shortName": "N. Collins",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4258173.png",
+          "jersey": "12",
           "team": {
-           "id": "12"
+           "id": "34"
           }
          },
          "team": {
-          "id": "12"
+          "id": "34"
          }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401873109",
+   "date": "2026-12-11T01:15Z",
+   "name": "Minnesota Vikings at New England Patriots",
+   "shortName": "MIN @ NE",
+   "status": {
+    "displayClock": "0:00",
+    "period": 4,
+    "type": {
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401873109",
+     "date": "2026-12-11T01:15Z",
+     "attendance": 64628,
+     "neutralSite": false,
+     "timeValid": true,
+     "broadcast": "Prime Video",
+     "status": {
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "17",
+       "homeAway": "home",
+       "score": "9",
+       "winner": false,
+       "linescores": [
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 1
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 2
+        },
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 3
+        },
+        {
+         "value": 6.0,
+         "displayValue": "6",
+         "period": 4
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "team": {
+        "id": "17",
+        "displayName": "New England Patriots",
+        "shortDisplayName": "Patriots",
+        "name": "Patriots",
+        "location": "New England",
+        "abbreviation": "NE",
+        "color": "002a5c",
+        "alternateColor": "c60c30",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png"
+       },
+       "records": [
+        {
+         "name": "overall",
+         "type": "total",
+         "summary": "7-6"
+        }
+       ]
+      },
+      {
+       "id": "16",
+       "homeAway": "away",
+       "score": "10",
+       "winner": true,
+       "linescores": [
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 1
+        },
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 2
+        },
+        {
+         "value": 7.0,
+         "displayValue": "7",
+         "period": 3
+        },
+        {
+         "value": 3.0,
+         "displayValue": "3",
+         "period": 4
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "team": {
+        "id": "16",
+        "displayName": "Minnesota Vikings",
+        "shortDisplayName": "Vikings",
+        "name": "Vikings",
+        "location": "Minnesota",
+        "abbreviation": "MIN",
+        "color": "4f2683",
+        "alternateColor": "ffc62f",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png"
+       },
+       "records": [
+        {
+         "name": "overall",
+         "type": "total",
+         "summary": "10-3"
         }
        ]
       }
      ],
      "venue": {
-      "fullName": "GEHA Field at Arrowhead Stadium",
+      "fullName": "Gillette Stadium",
       "address": {
-       "city": "City"
+       "city": "Foxborough",
+       "state": "MA",
+       "country": "USA"
       }
      },
-     "broadcast": "CBS",
-     "odds": [
+     "notes": [],
+     "leaders": [
       {
-       "details": "KC -3.5"
+       "name": "passingYards",
+       "displayName": "Passing Leader",
+       "leaders": [
+        {
+         "displayValue": "24/38, 266 YDS, 2 INT",
+         "athlete": {
+          "id": "14880",
+          "displayName": "Kirk Cousins",
+          "shortName": "K. Cousins",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
+          "jersey": "8",
+          "team": {
+           "id": "16"
+          }
+         },
+         "team": {
+          "id": "16"
+         }
+        }
+       ]
+      },
+      {
+       "name": "rushingYards",
+       "displayName": "Rushing Leader",
+       "leaders": [
+        {
+         "displayValue": "12 CAR, 38 YDS, 1 TD",
+         "athlete": {
+          "id": "4360569",
+          "displayName": "Jordan Mason",
+          "shortName": "J. Mason",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4360569.png",
+          "jersey": "27",
+          "team": {
+           "id": "16"
+          }
+         },
+         "team": {
+          "id": "16"
+         }
+        }
+       ]
+      },
+      {
+       "name": "receivingYards",
+       "displayName": "Receiving Leader",
+       "leaders": [
+        {
+         "displayValue": "7 REC, 83 YDS",
+         "athlete": {
+          "id": "4262921",
+          "displayName": "Justin Jefferson",
+          "shortName": "J. Jefferson",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4262921.png",
+          "jersey": "18",
+          "team": {
+           "id": "16"
+          }
+         },
+         "team": {
+          "id": "16"
+         }
+        }
+       ]
       }
-     ],
-     "situation": {
-      "down": 3,
-      "distance": 4,
-      "yardLine": 22,
-      "downDistanceText": "3rd & 4 at KC 22",
-      "shortDownDistanceText": "3rd & 4",
-      "possessionText": "KC 22",
-      "isRedZone": false,
-      "homeTimeouts": 2,
-      "awayTimeouts": 3,
-      "possession": "2",
-      "lastPlay": {
-       "id": "9",
-       "text": "J.Cook left tackle to KC 22 for 6 yards.",
-       "type": {
-        "text": "Rush"
-       }
-      }
-     }
+     ]
     }
    ]
   }

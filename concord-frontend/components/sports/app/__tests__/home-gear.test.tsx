@@ -99,16 +99,18 @@ describe('the picture for the chosen game', () => {
 
 describe('the facts under it', () => {
   it('football: the field, whose ball it is and the leaders not already named', () => {
-    const e = first('nfl-board-week', 'nfl', 2);
+    const e = first('ncaaf-board-live', 'ncaaf');
     const v = facts(e);
     expect(screen.getByRole('table', { name: 'Points by quarter' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Bills ball, 3rd & 4 at KC 22/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Louisiana ball, 3rd & Goal at JXST 1/ })).toBeInTheDocument();
     expect(screen.queryByText('Receiving')).toBeNull();
     v.unmount();
     // Off the field, the leaders nobody has named yet.
     facts({ ...e, detail: { ...(e.detail as object), situation: null } } as SportEvent);
+    expect(screen.getByText('Rushing')).toBeInTheDocument();
     expect(screen.getByText('Receiving')).toBeInTheDocument();
-    expect(screen.queryByText('Rushing')).toBeNull();
+    expect(e).toMatchObject({ away: { star: { name: 'L. Winfield' } } });
+    expect(screen.queryByText('Passing')).toBeNull();
   });
 
   it('basketball: points by period once it starts, nothing before', () => {
