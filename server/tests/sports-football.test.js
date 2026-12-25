@@ -103,7 +103,19 @@ describe("the football board", () => {
     assert.equal(game(await liveBoard(raw), LIVE).detail.leaders[0].line, "1/2, -6 YDS");
   });
 
-  it("timeouts are left out after halftime, when ESPN stops counting them correctly", async () => {
+  it("NFL timeouts show all through regulation: ESPN starts both teams on three again after halftime", async () => {
+    const at = async (period) => {
+      clearEspnCache(); clearExternalFetchCache();
+      const raw = fx("nfl-board-live");
+      raw.events[0].status.period = period;
+      return game(await boardOf(raw), "401873140").detail.situation.timeouts;
+    };
+    for (const period of [1, 2, 3, 4]) assert.deepEqual(await at(period), { away: 2, home: 3 }, `period ${period}`);
+    // Overtime hasn't been watched yet, so it isn't claimed.
+    assert.equal(await at(5), null);
+  });
+
+  it("college timeouts are left out after halftime, when ESPN stops counting them correctly", async () => {
     for (const [period, want] of [[1, { away: 3, home: 3 }], [2, { away: 3, home: 3 }], [3, null], [4, null], [5, null]]) {
       clearEspnCache(); clearExternalFetchCache();
       const raw = fx("ncaaf-board-live");

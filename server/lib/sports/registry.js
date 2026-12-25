@@ -50,8 +50,10 @@ export function findLeague(code) {
 registerSport({
   id: "football", name: "Football", nav: "week", streaks: true, experience: "full", module: football,
   leagues: [
-    { id: "nfl", name: "NFL", path: "football/nfl", periods: 4 },
-    { id: "ncaaf", name: "College", path: "football/college-football", query: "groups=80&limit=300", periods: 4 },
+    // Each half starts with three timeouts. ESPN goes back to three in the NFL, but in college it carries the
+    // first half's count on: a team with one left in the fourth quarter was sent as 0. Overtime isn't checked.
+    { id: "nfl", name: "NFL", path: "football/nfl", periods: 4, timeoutsThrough: 4 },
+    { id: "ncaaf", name: "College", path: "football/college-football", query: "groups=80&limit=300", periods: 4, timeoutsThrough: 2 },
   ],
 });
 registerSport({

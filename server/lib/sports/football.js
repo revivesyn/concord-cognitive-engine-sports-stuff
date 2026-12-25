@@ -42,11 +42,10 @@ export function ballSpot(text, event) {
   return of ? { side: of.side, yard } : null;
 }
 
-function situation(s, event, possession, period) {
+function situation(s, event, possession, period, timeoutsThrough) {
   const down = num(s.down);
-  // Each half starts with three, but ESPN carries the first half's count on: a
-  // college team with one left in the fourth quarter was sent as 0.
-  const counted = period >= 1 && period <= 2 && num(s.awayTimeouts) != null && num(s.homeTimeouts) != null;
+  // Shown for the quarters where ESPN's count is right, which each league says (see registry.js).
+  const counted = period >= 1 && period <= timeoutsThrough && num(s.awayTimeouts) != null && num(s.homeTimeouts) != null;
   const playing = down >= 1 && down <= 4;
   const out = {
     possession,
@@ -70,7 +69,7 @@ export function boardDetail(e, event, league) {
   return {
     ...periodScores(e, league),
     leaders: leaders(e, event),
-    situation: s && inPlay(e, event) ? situation(s, event, has, num(e.status?.period)) : null,
+    situation: s && inPlay(e, event) ? situation(s, event, has, num(e.status?.period), league.timeoutsThrough) : null,
   };
 }
 
