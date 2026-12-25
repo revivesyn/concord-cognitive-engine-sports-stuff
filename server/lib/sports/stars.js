@@ -9,6 +9,12 @@ const many = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 const lead = (list, name) => many(list).find((x) => name.test(x.name || ""))?.leaders?.[0];
 const thousands = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, ",");
 
+/** ESPN leaves minus passing yards out of the words ("1/2, YDS") but keeps them in the value. */
+export const yardsLine = (l) => {
+  const line = l?.displayValue || null;
+  return line && Number.isFinite(l.value) ? line.replace(/(^|, )YDS/, `$1${l.value} YDS`) : line;
+};
+
 const PICKS = {
   basketball(c, _comp, before) {
     const l = lead(c.leaders, /^points/);
@@ -22,7 +28,7 @@ const PICKS = {
     for (const [kind, name] of [["passing", /^passing/], ["rushing", /^rushing/], ["receiving", /^receiving/]]) {
       // Once a game starts ESPN names one player for both teams together, so check whose he is.
       const l = lead(c.leaders, name) || many(comp.leaders).find((x) => name.test(x.name || ""))?.leaders?.find((x) => String(x.team?.id ?? x.athlete?.team?.id) === String(c.team?.id));
-      const yards = /(-?\d[\d,]*) YDS/.exec(l?.displayValue || "")?.[1];
+      const yards = /(?:^|\s)(-?\d[\d,]*) YDS/.exec(yardsLine(l) || "")?.[1];
       if (l?.athlete && yards) return { who: l.athlete, line: `${thousands(yards.replaceAll(",", ""))} ${kind} yards${before ? " this season" : ""}` };
     }
     return null;

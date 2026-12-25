@@ -97,6 +97,12 @@ describe("the football board", () => {
     assert.deepEqual([s.possession, s.down, s.toGo, s.spot, s.timeouts], ["home", null, null, null, null]);
   });
 
+  it("a passer on minus yards has his yards, which ESPN leaves out of the line", async () => {
+    const raw = fx("ncaaf-board-live");
+    Object.assign(raw.events[0].competitions[0].leaders[0].leaders[0], { displayValue: "1/2, YDS", value: -6 });
+    assert.equal(game(await liveBoard(raw), LIVE).detail.leaders[0].line, "1/2, -6 YDS");
+  });
+
   it("timeouts are left out after halftime, when ESPN stops counting them correctly", async () => {
     for (const [period, want] of [[1, { away: 3, home: 3 }], [2, { away: 3, home: 3 }], [3, null], [4, null], [5, null]]) {
       clearEspnCache(); clearExternalFetchCache();

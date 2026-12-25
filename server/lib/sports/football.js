@@ -1,5 +1,6 @@
 // server/lib/sports/football.js: quarters, the ball and the down, drives, scoring, player lines.
 import { compareStats, num, periodLabel, periodScores, rawSides, sideFinder, statTable } from "./events.js";
+import { yardsLine } from "./stars.js";
 
 const LEADERS = [["passing", /^passing/], ["rushing", /^rushing/], ["receiving", /^receiving/]];
 
@@ -17,7 +18,7 @@ function leaders(e, event) {
       const who = l?.athlete?.shortName || l?.athlete?.displayName;
       if (!who || !l.displayValue || seen.has(who)) continue;
       seen.add(who);
-      out.push({ kind, side: side || sideOf(l.team || l.athlete.team), name: who, line: l.displayValue });
+      out.push({ kind, side: side || sideOf(l.team || l.athlete.team), name: who, line: yardsLine(l) });
     }
   }
   return out;

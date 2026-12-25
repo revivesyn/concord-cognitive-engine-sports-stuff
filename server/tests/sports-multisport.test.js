@@ -451,6 +451,12 @@ describe("the player pictured for a side", () => {
     assert.equal(await star(pro("hockey", "scheduled", { leaders: board("rating", "2.2", who("2")) })), null);
     assert.equal((await star(pro("football", "scheduled", { leaders: [board("passingLeader", "241/355, 2852 YDS, 19 TD", who("3"))] }))).line, "2,852 passing yards this season");
   });
+  it("fills in the yards ESPN leaves blank, and never reads them out of the completions", async () => {
+    // Texans at Eagles, 2026-12-25: a passer on minus six was sent as "1/2, YDS" with a value of -6.
+    const blank = (value) => ({ leaders: [{ name: "passingYards", leaders: [{ displayValue: "1/2, YDS", value, athlete: who("4") }] }] });
+    assert.equal((await star(pro("football", "live"), blank(-6))).line, "-6 passing yards");
+    assert.equal(await star(pro("football", "live"), blank(undefined)), null);
+  });
   it("never gives a side the other side's player", async () => {
     const comp = { leaders: [board("passingYards", "21/31, 215 YDS", who("4", "9")), board("rushingYards", "25 CAR, 143 YDS", who("5", "7"))] };
     assert.equal((await star(pro("football", "final"), comp)).line, "143 rushing yards");
