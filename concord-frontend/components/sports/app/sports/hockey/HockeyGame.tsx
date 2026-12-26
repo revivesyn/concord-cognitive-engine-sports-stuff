@@ -94,6 +94,7 @@ function Plays({ page }: { page: HockeyPage }) {
         <h2 className="sb-h2">Play by play</h2>
         <label className="sb-check"><input type="checkbox" checked={!every} onChange={(e) => { setEvery(!e.target.checked); setShown(30); }} /> Shots, goals and penalties only</label>
       </div>
+      {list.length === 0 && <p className="sb-muted">No shots, goals or penalties yet.</p>}
       <ol className="sb-plays">
         {list.slice(0, shown).map((p) => (
           <li key={p.id} className={p.kind === 'goal' ? 'sb-scored' : undefined}>

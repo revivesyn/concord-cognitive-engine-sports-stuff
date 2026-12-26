@@ -19,6 +19,7 @@ function Plays({ page }: { page: BasketballPage }) {
         <h2 className="sb-h2">Play by play</h2>
         <label className="sb-check"><input type="checkbox" checked={scoringOnly} onChange={(e) => { setScoringOnly(e.target.checked); setShown(30); }} /> Baskets only</label>
       </div>
+      {list.length === 0 && <p className="sb-muted">No baskets yet.</p>}
       <ol className="sb-plays">
         {list.slice(0, shown).map((p) => (
           <li key={p.id} className={p.scoring ? 'sb-scored' : undefined}>

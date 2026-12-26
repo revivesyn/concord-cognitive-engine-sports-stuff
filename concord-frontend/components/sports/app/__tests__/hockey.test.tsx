@@ -81,6 +81,17 @@ describe('the hockey game page', () => {
     expect(within(plays).getAllByRole('listitem').length).toBeGreaterThan(30);
   });
 
+  it('says so in the opening minutes, when nothing but a faceoff has happened', async () => {
+    const p = gamePage<HockeyPage>('nhl-summary-shootout', 'nhl');
+    await open({ ...p, plays: p.plays.filter((x) => x.kind === 'other').slice(0, 2) });
+    const plays = section('Play by play');
+    expect(plays).toHaveTextContent('No shots, goals or penalties yet.');
+    expect(within(plays).queryAllByRole('listitem')).toHaveLength(0);
+    fireEvent.click(within(plays).getByRole('checkbox'));
+    expect(within(plays).getAllByRole('listitem')).toHaveLength(2);
+    expect(plays).not.toHaveTextContent('No shots');
+  });
+
   it('before the game there are no empty sections', async () => {
     const p = gamePage<HockeyPage>('nhl-summary-shootout', 'nhl');
     await open({ ...p, goals: [], shootout: [], penalties: [], plays: [], stars: [], teamStats: [], box: { away: null, home: null } });

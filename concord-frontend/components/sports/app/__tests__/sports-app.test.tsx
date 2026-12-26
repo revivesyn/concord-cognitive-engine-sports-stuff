@@ -22,6 +22,7 @@ import { SportBar } from '../shell/SportBar';
 import { SportsHome } from '../home/SportsHome';
 import { BasketballBoard } from '../sports/basketball/BasketballBoard';
 import { BasketballGame } from '../sports/basketball/BasketballGame';
+import type { BasketballPage } from '../sports/basketball/types';
 import { BaseballBoard } from '../sports/baseball/BaseballBoard';
 import { BaseballGame } from '../sports/baseball/BaseballGame';
 import { SimpleBoard } from '../sports/simple/SimpleBoard';
@@ -97,6 +98,16 @@ describe('basketball', () => {
     expect(team[1]).toHaveAttribute('aria-pressed', 'true');
     expect(within(screen.getByRole('table', { name: 'Starters' })).getAllByRole('rowheader')[0].textContent).not.toBe(first);
     expect(screen.getByRole('heading', { name: 'Play by play' })).toBeInTheDocument();
+    expect(screen.queryByText('No baskets yet.')).toBeNull();
+  });
+
+  it('says there are no baskets yet, rather than leaving the first plays blank', async () => {
+    const p = gamePage('nba-summary-final', 'nba') as BasketballPage;
+    replies['sport-event'] = () => ok({ ...p, plays: [{ ...p.plays[0], scoring: false, text: 'Jump ball' }] });
+    show(<BasketballGame sport={sport} league="nba" eventId="1" />);
+    expect(await screen.findByText('No baskets yet.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Baskets only' }));
+    expect(screen.getByText('Jump ball')).toBeInTheDocument();
   });
 });
 
