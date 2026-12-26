@@ -1,0 +1,1818 @@
+{
+ "_note": "ESPN, college football summary of Louisiana at Jacksonville State, recorded during the second quarter on 2026-12-23. Trimmed to three drives, two players a table and the fields used.",
+ "header": {
+  "id": "401874412",
+  "competitions": [
+   {
+    "id": "401874412",
+    "date": "2026-12-23T19:00Z",
+    "neutralSite": true,
+    "status": {
+     "displayClock": "12:01",
+     "period": 2,
+     "type": {
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "shortDetail": "12:01 - 2nd"
+     }
+    },
+    "competitors": [
+     {
+      "id": "55",
+      "homeAway": "home",
+      "score": "3",
+      "possession": false,
+      "timeoutsUsed": 0,
+      "linescores": [
+       {
+        "displayValue": "3"
+       },
+       {
+        "displayValue": "0"
+       }
+      ],
+      "team": {
+       "id": "55",
+       "displayName": "Jacksonville State Gamecocks",
+       "nickname": "Jax State",
+       "name": "Gamecocks",
+       "location": "Jacksonville State",
+       "abbreviation": "JXST",
+       "color": "cc0000",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png"
+        }
+       ]
+      },
+      "record": [
+       {
+        "type": "total",
+        "summary": "10-3"
+       }
+      ]
+     },
+     {
+      "id": "309",
+      "homeAway": "away",
+      "score": "7",
+      "possession": true,
+      "timeoutsUsed": 0,
+      "linescores": [
+       {
+        "displayValue": "7"
+       },
+       {
+        "displayValue": "0"
+       }
+      ],
+      "team": {
+       "id": "309",
+       "displayName": "Louisiana Ragin' Cajuns",
+       "nickname": "Louisiana",
+       "name": "Ragin' Cajuns",
+       "location": "Louisiana",
+       "abbreviation": "UL",
+       "color": "ce181e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png"
+        }
+       ]
+      },
+      "record": [
+       {
+        "type": "total",
+        "summary": "9-3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "gameInfo": {
+  "venue": {
+   "fullName": "Caesars Superdome",
+   "address": {
+    "city": "New Orleans",
+    "state": "LA",
+    "zipCode": "70112",
+    "country": "USA"
+   }
+  }
+ },
+ "boxscore": {
+  "teams": [
+   {
+    "team": {
+     "id": "309"
+    },
+    "homeAway": "away",
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "8",
+      "label": "1st Downs"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "3-4",
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "131",
+      "label": "Total Yards"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "56",
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "4/5",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "11.2",
+      "label": "Yards per pass"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "75",
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "16",
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "4.7",
+      "label": "Yards per rush"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "1-5",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "1",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "1",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": "10:32",
+      "label": "Possession"
+     }
+    ]
+   },
+   {
+    "team": {
+     "id": "55"
+    },
+    "homeAway": "home",
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "3",
+      "label": "1st Downs"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "1-4",
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "57",
+      "label": "Total Yards"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "39",
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "7/11",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "3.5",
+      "label": "Yards per pass"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "18",
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "5",
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "3.6",
+      "label": "Yards per rush"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "2-12",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "0",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": " 7:27",
+      "label": "Possession"
+     }
+    ]
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "id": "309",
+     "abbreviation": "UL"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "adjQBR"
+      ],
+      "text": "Louisiana Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions"
+      ],
+      "totals": [
+       "4/5",
+       "56",
+       "11.2",
+       "0",
+       "1"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4871091",
+         "displayName": "Lunch Winfield"
+        },
+        "stats": [
+         "4/5",
+         "56",
+         "11.2",
+         "0",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Louisiana Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "totals": [
+       "16",
+       "75",
+       "4.7",
+       "1",
+       "12"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5194804",
+         "displayName": "Steven Blanco"
+        },
+        "stats": [
+         "9",
+         "36",
+         "4.0",
+         "0",
+         "12"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "4871091",
+         "displayName": "Lunch Winfield"
+        },
+        "stats": [
+         "4",
+         "28",
+         "7.0",
+         "1",
+         "10"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception"
+      ],
+      "text": "Louisiana Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception"
+      ],
+      "totals": [
+       "4",
+       "56",
+       "14.0",
+       "0",
+       "33"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5221103",
+         "displayName": "Landon Strother"
+        },
+        "stats": [
+         "1",
+         "33",
+         "33.0",
+         "0",
+         "33"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5122096",
+         "displayName": "KeDarius Wade"
+        },
+        "stats": [
+         "1",
+         "11",
+         "11.0",
+         "0",
+         "11"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Louisiana Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "hurries",
+       "defensiveTouchdowns"
+      ],
+      "text": "Louisiana Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HUR",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hurries",
+       "Touchdowns"
+      ],
+      "totals": [
+       "15",
+       "11",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "4875458",
+         "displayName": "Jake St. Andre"
+        },
+        "stats": [
+         "4",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5122112",
+         "displayName": "Micah Johnson"
+        },
+        "stats": [
+         "4",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Louisiana Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Louisiana Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Louisiana Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "totals": [
+       "2",
+       "20",
+       "10.0",
+       "16",
+       "0"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5141364",
+         "displayName": "Russell Babineaux"
+        },
+        "stats": [
+         "2",
+         "20",
+         "10.0",
+         "16",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Louisiana Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "totals": [
+       "0/0",
+       "0.0",
+       "0",
+       "1/1",
+       "1"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5096880",
+         "displayName": "Tony Sterner"
+        },
+        "stats": [
+         "0/0",
+         "0.0",
+         "0",
+         "1/1",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Louisiana Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "totals": [],
+      "athletes": []
+     }
+    ]
+   },
+   {
+    "team": {
+     "id": "55",
+     "abbreviation": "JXST"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "keys": [
+       "completions/passingAttempts",
+       "passingYards",
+       "yardsPerPassAttempt",
+       "passingTouchdowns",
+       "interceptions",
+       "adjQBR"
+      ],
+      "text": "Jacksonville State Passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT"
+      ],
+      "descriptions": [
+       "Completions/Attempts",
+       "Yards",
+       "Yards Per Pass Attempt",
+       "Touchdowns",
+       "Interceptions"
+      ],
+      "totals": [
+       "7/11",
+       "39",
+       "3.5",
+       "0",
+       "0"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5222557",
+         "displayName": "Jack Moran"
+        },
+        "stats": [
+         "6/10",
+         "22",
+         "2.2",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5081443",
+         "displayName": "Caleb Nix"
+        },
+        "stats": [
+         "1/1",
+         "17",
+         "17.0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "rushing",
+      "keys": [
+       "rushingAttempts",
+       "rushingYards",
+       "yardsPerRushAttempt",
+       "rushingTouchdowns",
+       "longRushing"
+      ],
+      "text": "Jacksonville State Rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Rushing Attempts",
+       "Yards",
+       "Yards Per Rushing Attempt",
+       "Touchdowns",
+       "Longest Run"
+      ],
+      "totals": [
+       "5",
+       "18",
+       "3.6",
+       "0",
+       "7"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5226550",
+         "displayName": "Khristian Lando"
+        },
+        "stats": [
+         "3",
+         "15",
+         "5.0",
+         "0",
+         "7"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5176911",
+         "displayName": "Justus Savage"
+        },
+        "stats": [
+         "2",
+         "3",
+         "1.5",
+         "0",
+         "4"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "receiving",
+      "keys": [
+       "receptions",
+       "receivingYards",
+       "yardsPerReception",
+       "receivingTouchdowns",
+       "longReception"
+      ],
+      "text": "Jacksonville State Receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "descriptions": [
+       "Receptions",
+       "Yards",
+       "Yards Per Reception",
+       "Touchdowns",
+       "Longest Reception"
+      ],
+      "totals": [
+       "7",
+       "39",
+       "5.6",
+       "0",
+       "17"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5160197",
+         "displayName": "Darius Cannon"
+        },
+        "stats": [
+         "2",
+         "21",
+         "10.5",
+         "0",
+         "17"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5161162",
+         "displayName": "Ronnel Johnson"
+        },
+        "stats": [
+         "2",
+         "10",
+         "5.0",
+         "0",
+         "7"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "fumbles",
+      "keys": [
+       "fumbles",
+       "fumblesLost",
+       "fumblesRecovered"
+      ],
+      "text": "Jacksonville State Fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "descriptions": [
+       "Fumbles",
+       "Fumbles Lost",
+       "Fumbles Recovered"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "defensive",
+      "keys": [
+       "totalTackles",
+       "soloTackles",
+       "sacks",
+       "tacklesForLoss",
+       "passesDefended",
+       "hurries",
+       "defensiveTouchdowns"
+      ],
+      "text": "Jacksonville State Defense",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HUR",
+       "TD"
+      ],
+      "descriptions": [
+       "Tackles",
+       "Solo Tackles",
+       "Sacks",
+       "Tackles For Loss",
+       "Passes Defended",
+       "Quarterback Hurries",
+       "Touchdowns"
+      ],
+      "totals": [
+       "28",
+       "10",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5258012",
+         "displayName": "JQ Brooks"
+        },
+        "stats": [
+         "4",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "id": "5150919",
+         "displayName": "Tae Floyd"
+        },
+        "stats": [
+         "4",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "interceptions",
+      "keys": [
+       "interceptions",
+       "interceptionYards",
+       "interceptionTouchdowns"
+      ],
+      "text": "Jacksonville State Interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "descriptions": [
+       "Interceptions",
+       "Yards",
+       "Touchdowns"
+      ],
+      "totals": [
+       "1",
+       "5",
+       "0"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5200104",
+         "displayName": "Tristan Lyles"
+        },
+        "stats": [
+         "1",
+         "5",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "kickReturns",
+      "keys": [
+       "kickReturns",
+       "kickReturnYards",
+       "yardsPerKickReturn",
+       "longKickReturn",
+       "kickReturnTouchdowns"
+      ],
+      "text": "Jacksonville State Kick Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Kick Returns",
+       "Yards",
+       "Yards Per Kick Return",
+       "Longest Kick Return",
+       "Touchdowns"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "puntReturns",
+      "keys": [
+       "puntReturns",
+       "puntReturnYards",
+       "yardsPerPuntReturn",
+       "longPuntReturn",
+       "puntReturnTouchdowns"
+      ],
+      "text": "Jacksonville State Punt Returns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "descriptions": [
+       "Punt Returns",
+       "Yards",
+       "Yards Per Punt Return",
+       "Longest Punt Return",
+       "Touchdowns"
+      ],
+      "totals": [],
+      "athletes": []
+     },
+     {
+      "name": "kicking",
+      "keys": [
+       "fieldGoalsMade/fieldGoalAttempts",
+       "fieldGoalPct",
+       "longFieldGoalMade",
+       "extraPointsMade/extraPointAttempts",
+       "totalKickingPoints"
+      ],
+      "text": "Jacksonville State Kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "descriptions": [
+       "Field Goals Made/Attempts",
+       "Field Goal Percentage",
+       "Longest Field Goal Made",
+       "Extra Points Made/Attempts",
+       "Kicking Points"
+      ],
+      "totals": [
+       "1/1",
+       "100.0",
+       "25",
+       "0/0",
+       "3"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5150909",
+         "displayName": "Garrison Rippa"
+        },
+        "stats": [
+         "1/1",
+         "100.0",
+         "25",
+         "0/0",
+         "3"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "punting",
+      "keys": [
+       "punts",
+       "puntYards",
+       "grossAvgPuntYards",
+       "touchbacks",
+       "puntsInside20",
+       "longPunt"
+      ],
+      "text": "Jacksonville State Punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "descriptions": [
+       "Punts",
+       "Yards",
+       "Average Punt Yards",
+       "Touchbacks",
+       "Punts Inside 20",
+       "Longest Punt"
+      ],
+      "totals": [
+       "2",
+       "93",
+       "46.5",
+       "0",
+       "1",
+       "48"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "id": "5304177",
+         "displayName": "Conor Donaghy"
+        },
+        "stats": [
+         "2",
+         "93",
+         "46.5",
+         "0",
+         "1",
+         "48"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "scoringPlays": [
+  {
+   "id": "40187441264",
+   "type": {
+    "text": "Rushing Touchdown"
+   },
+   "text": "L. Winfield run for 5 yds, for a TD (T. Sterner KICK)",
+   "awayScore": 7,
+   "homeScore": 0,
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 516,
+    "displayValue": "8:36"
+   },
+   "scoringType": {
+    "name": "touchdown",
+    "displayName": "Touchdown",
+    "abbreviation": "TD"
+   },
+   "team": {
+    "id": "309",
+    "abbreviation": "UL"
+   }
+  },
+  {
+   "id": "401874412189",
+   "type": {
+    "text": "Field Goal Good"
+   },
+   "text": "G. Rippa 25 yd FG GOOD",
+   "awayScore": 7,
+   "homeScore": 3,
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 112,
+    "displayValue": "1:52"
+   },
+   "scoringType": {
+    "name": "field-goal",
+    "displayName": "Field Goal",
+    "abbreviation": "FG"
+   },
+   "team": {
+    "id": "55",
+    "abbreviation": "JXST"
+   }
+  }
+ ],
+ "drives": {
+  "previous": [
+   {
+    "id": "4018744122",
+    "description": "3 plays, 1 yard, 2:11",
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "15:00"
+     },
+     "yardLine": 25,
+     "text": "JXST 25"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "12:49"
+     },
+     "yardLine": 26,
+     "text": "JXST 26"
+    },
+    "isScore": false,
+    "result": "PUNT",
+    "displayResult": "Punt",
+    "shortDisplayResult": "PUNT",
+    "team": {
+     "id": "55",
+     "name": "Gamecocks",
+     "abbreviation": "JXST",
+     "displayName": "Jacksonville State Gamecocks"
+    },
+    "plays": [
+     {
+      "id": "4018744123",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "(15:00) #40 L.Klotz kickoff 65 yards to the Jax St00, Touchback",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "15:00"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 65,
+       "yardsToEndzone": 65,
+       "team": {
+        "id": "309"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 25,
+       "yardsToEndzone": 75,
+       "downDistanceText": "1st & 10 at JXST 25",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "JXST 25",
+       "team": {
+        "id": "55"
+       }
+      }
+     },
+     {
+      "id": "40187441219",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(14:14) Shotgun #21 J.Savage rush left for 1 yard loss to the Jax St23 (#93 B.Stewart)",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "14:08"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "distance": 11,
+       "yardLine": 24,
+       "yardsToEndzone": 76,
+       "downDistanceText": "2nd & 11 at JXST 24",
+       "shortDownDistanceText": "2nd & 11",
+       "possessionText": "JXST 24",
+       "team": {
+        "id": "55"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 12,
+       "yardLine": 23,
+       "yardsToEndzone": 77,
+       "downDistanceText": "3rd & 12 at JXST 23",
+       "shortDownDistanceText": "3rd & 12",
+       "possessionText": "JXST 23",
+       "team": {
+        "id": "55"
+       }
+      }
+     },
+     {
+      "id": "40187441223",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(13:34) Shotgun #15 J.Moran pass complete short middle to #21 J.Savage caught at Jax St20, for 3 yards to the Jax St26 (#44 J.St. Andre)",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "13:23"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 3,
+       "distance": 12,
+       "yardLine": 23,
+       "yardsToEndzone": 77,
+       "downDistanceText": "3rd & 12 at JXST 23",
+       "shortDownDistanceText": "3rd & 12",
+       "possessionText": "JXST 23",
+       "team": {
+        "id": "55"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 9,
+       "yardLine": 26,
+       "yardsToEndzone": 74,
+       "downDistanceText": "4th & 9 at JXST 26",
+       "shortDownDistanceText": "4th & 9",
+       "possessionText": "JXST 26",
+       "team": {
+        "id": "55"
+       }
+      }
+     },
+     {
+      "id": "40187441228",
+      "type": {
+       "text": "Punt Return"
+      },
+      "text": "(12:58) #87 C.Donaghy punt 45 yards to the U of L29 #10 R.Babineaux return 16 yards to the U of L45 (#14 B.Wallace; #45 D.Musgrove)",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:49"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 4,
+       "distance": 9,
+       "yardLine": 26,
+       "yardsToEndzone": 74,
+       "downDistanceText": "4th & 9 at JXST 26",
+       "shortDownDistanceText": "4th & 9",
+       "possessionText": "JXST 26",
+       "team": {
+        "id": "55"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 55,
+       "yardsToEndzone": 55,
+       "downDistanceText": "1st & 10 at UL 45",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "UL 45",
+       "team": {
+        "id": "309"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018744123",
+    "description": "8 plays, 55 yards, 4:13",
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "12:41"
+     },
+     "yardLine": 55,
+     "text": "UL 45"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "8:36"
+     },
+     "yardLine": 3,
+     "text": "JXST 3"
+    },
+    "isScore": true,
+    "result": "TD",
+    "displayResult": "Touchdown",
+    "shortDisplayResult": "TD",
+    "team": {
+     "id": "309",
+     "name": "Ragin' Cajuns",
+     "abbreviation": "UL",
+     "displayName": "Louisiana Ragin' Cajuns"
+    },
+    "plays": [
+     {
+      "id": "40187441234",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(12:47) No Huddle-Shotgun #7 L.Winfield rush middle for 10 yards gain to the Jax St45 (#2 M.Joseph), 1ST DOWN",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:41"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 55,
+       "yardsToEndzone": 55,
+       "downDistanceText": "1st & 10 at UL 45",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "UL 45",
+       "team": {
+        "id": "309"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 45,
+       "yardsToEndzone": 45,
+       "downDistanceText": "1st & 10 at JXST 45",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "JXST 45",
+       "team": {
+        "id": "309"
+       }
+      }
+     },
+     {
+      "id": "40187441256",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(09:50) Shotgun #24 S.Blanco rush left for 4 yards gain to the Jax St17 (#45 M.Rosa; #59 M.Sanders)",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:45"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 21,
+       "yardsToEndzone": 21,
+       "downDistanceText": "1st & 10 at JXST 21",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "JXST 21",
+       "team": {
+        "id": "309"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 17,
+       "yardsToEndzone": 17,
+       "downDistanceText": "2nd & 6 at JXST 17",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "JXST 17",
+       "team": {
+        "id": "309"
+       }
+      }
+     },
+     {
+      "id": "40187441260",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(09:08) Shotgun #24 S.Blanco rush left for 12 yards gain to the Jax St05 (#1 C.Nix; #12 B.Core), 1ST DOWN",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:00"
+      },
+      "scoringPlay": false,
+      "start": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 17,
+       "yardsToEndzone": 17,
+       "downDistanceText": "2nd & 6 at JXST 17",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "JXST 17",
+       "team": {
+        "id": "309"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 5,
+       "yardLine": 5,
+       "yardsToEndzone": 5,
+       "downDistanceText": "1st & Goal at JXST 5",
+       "shortDownDistanceText": "1st & Goal",
+       "possessionText": "JXST 5",
+       "team": {
+        "id": "309"
+       }
+      }
+     },
+     {
+      "id": "40187441264",
+      "type": {
+       "text": "Rushing Touchdown"
+      },
+      "text": "(08:41) No Huddle-Shotgun #7 L.Winfield rush right for 5 yards gain to the Jax St00 TOUCHDOWN, clock 08:36 #95 T.Sterner kick attempt good (H: #49 M.Golding, LS: #48 J.Villaume)",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "8:36"
+      },
+      "scoringPlay": true,
+      "start": {
+       "down": 1,
+       "distance": 5,
+       "yardLine": 5,
+       "yardsToEndzone": 5,
+       "downDistanceText": "1st & Goal at JXST 5",
+       "shortDownDistanceText": "1st & Goal",
+       "possessionText": "JXST 5",
+       "team": {
+        "id": "309"
+       }
+      },
+      "end": {
+       "down": -1,
+       "distance": 0,
+       "yardLine": 0,
+       "yardsToEndzone": 0,
+       "team": {
+        "id": "309"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "current": {
+   "id": "4018744129",
+   "description": "10 plays, 74 yards, 4:51",
+   "start": {
+    "period": {
+     "type": "quarter",
+     "number": 1
+    },
+    "yardLine": 75,
+    "text": "UL 25"
+   },
+   "isScore": false,
+   "team": {
+    "id": "309",
+    "name": "Ragin' Cajuns",
+    "abbreviation": "UL",
+    "displayName": "Louisiana Ragin' Cajuns"
+   },
+   "plays": [
+    {
+     "id": "401874412169",
+     "type": {
+      "text": "Kickoff"
+     },
+     "text": "(01:52) #37 G.Rippa kickoff 65 yards to the U of L00, Touchback",
+     "awayScore": 7,
+     "homeScore": 0,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "1:52"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": {
+       "id": "55"
+      }
+     },
+     "end": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "downDistanceText": "1st & 10 at UL 25",
+      "shortDownDistanceText": "1st & 10",
+      "possessionText": "UL 25",
+      "team": {
+       "id": "309"
+      }
+     }
+    },
+    {
+     "id": "401874412218",
+     "type": {
+      "text": "Rush"
+     },
+     "text": "(12:50) Shotgun #24 S.Blanco rush middle for 3 yards gain to the Jax St14 (#15 T.Floyd; #34 J.McCollough), 1ST DOWN, PENALTY Jax St Personal Foul (#35 A.Thompson) 7 yards from Jax St14 to Jax St07, 1ST DOWN",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "12:45"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "downDistanceText": "3rd & 2 at JXST 17",
+      "shortDownDistanceText": "3rd & 2",
+      "possessionText": "JXST 17",
+      "team": {
+       "id": "309"
+      }
+     },
+     "end": {
+      "down": 1,
+      "distance": 7,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "downDistanceText": "1st & Goal at JXST 7",
+      "shortDownDistanceText": "1st & Goal",
+      "possessionText": "JXST 7",
+      "team": {
+       "id": "309"
+      }
+     }
+    },
+    {
+     "id": "401874412223",
+     "type": {
+      "text": "Rush"
+     },
+     "text": "(12:32) Shotgun #24 S.Blanco rush middle for 5 yards gain to the Jax St02 (#28 C.Johnson; #15 T.Floyd)",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "12:24"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 1,
+      "distance": 7,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "downDistanceText": "1st & Goal at JXST 7",
+      "shortDownDistanceText": "1st & Goal",
+      "possessionText": "JXST 7",
+      "team": {
+       "id": "309"
+      }
+     },
+     "end": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "downDistanceText": "2nd & Goal at JXST 2",
+      "shortDownDistanceText": "2nd & Goal",
+      "possessionText": "JXST 2",
+      "team": {
+       "id": "309"
+      }
+     }
+    },
+    {
+     "id": "401874412227",
+     "type": {
+      "text": "Rush"
+     },
+     "text": "(12:10) No Huddle-Shotgun #24 S.Blanco rush middle for 1 yard gain to the Jax St01 (#29 J.Allison; #8 J.Brooks)",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "12:01"
+     },
+     "scoringPlay": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "downDistanceText": "2nd & Goal at JXST 2",
+      "shortDownDistanceText": "2nd & Goal",
+      "possessionText": "JXST 2",
+      "team": {
+       "id": "309"
+      }
+     },
+     "end": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "downDistanceText": "3rd & Goal at JXST 1",
+      "shortDownDistanceText": "3rd & Goal",
+      "possessionText": "JXST 1",
+      "team": {
+       "id": "309"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "season": {
+  "year": 2027,
+  "startDate": "2026-09-15T07:00Z",
+  "endDate": "2027-07-01T06:59Z",
+  "displayName": "2026-27"
+ },
+ "children": [
+  {
+   "name": "Eastern Conference",
+   "standings": {
+    "season": 2027,
+    "seasonDisplayName": "2026-27",
+    "entries": [
+     {
+      "team": {
+       "id": "2",
+       "location": "Buffalo",
+       "name": "Sabres",
+       "abbreviation": "BUF",
+       "displayName": "Buffalo Sabres",
+       "shortDisplayName": "Sabres",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/buf.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-02T15:51Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 13,
+        "displayValue": "13"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 6,
+        "displayValue": "W6"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 19,
+        "displayValue": "19"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "19-13-5, 43 PTS",
+        "summary": "19-13-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "18",
+       "location": "San Jose",
+       "name": "Sharks",
+       "abbreviation": "SJ",
+       "displayName": "San Jose Sharks",
+       "shortDisplayName": "Sharks",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/sj.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-02T15:51Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 18,
+        "displayValue": "18"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 5,
+        "displayValue": "W5"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 19,
+        "displayValue": "19"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "19-18-3, 41 PTS",
+        "summary": "19-18-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "29",
+       "location": "Columbus",
+       "name": "Blue Jackets",
+       "abbreviation": "CBJ",
+       "displayName": "Columbus Blue Jackets",
+       "shortDisplayName": "Blue Jackets",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-02T15:51Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 17,
+        "displayValue": "17"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 4,
+        "displayValue": "W4"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 18,
+        "displayValue": "18"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "18-17-1, 37 PTS",
+        "summary": "18-17-1"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "19",
+       "location": "St. Louis",
+       "name": "Blues",
+       "abbreviation": "STL",
+       "displayName": "St. Louis Blues",
+       "shortDisplayName": "Blues",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/stl.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2025-09-25T18:13Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 14,
+        "displayValue": "14"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 4,
+        "displayValue": "W4"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 21,
+        "displayValue": "21"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "21-14-4, 46 PTS",
+        "summary": "21-14-4"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "12",
+       "location": "New York",
+       "name": "Islanders",
+       "abbreviation": "NYI",
+       "displayName": "New York Islanders",
+       "shortDisplayName": "Islanders",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/nyi.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-02T15:51Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 12,
+        "displayValue": "12"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 3,
+        "displayValue": "W3"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 18,
+        "displayValue": "18"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "18-12-7, 43 PTS",
+        "summary": "18-12-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "21",
+       "location": "Toronto",
+       "name": "Maple Leafs",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Maple Leafs",
+       "shortDisplayName": "Maple Leafs",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nhl/500/tor.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-03T19:49Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 21,
+        "displayValue": "21"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": -6,
+        "displayValue": "L6"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 12,
+        "displayValue": "12"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "12-21-6, 30 PTS",
+        "summary": "12-21-6"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

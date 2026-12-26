@@ -25,9 +25,12 @@ import { BasketballGame } from '../sports/basketball/BasketballGame';
 import { BaseballBoard } from '../sports/baseball/BaseballBoard';
 import { BaseballGame } from '../sports/baseball/BaseballGame';
 import { SimpleBoard } from '../sports/simple/SimpleBoard';
+import { SimpleRow } from '../sports/simple/SimpleRow';
 import { Bases } from '../sports/baseball/BaseballRow';
 import { sportById } from '../sports/registry';
-import type { Board, Follow } from '../types';
+import { headline, runningOrder, sideLine } from '../home/front';
+import type { AllScoresResult, Board, Follow, SportEvent, SportNow } from '../types';
+import { pairColors } from '../shared/teamColor';
 import { board, gamePage } from './espn';
 
 type Reply = { ok: boolean; result?: unknown; error?: string };
@@ -49,7 +52,7 @@ describe('moving between sports', () => {
   it('the bar lists every sport, links straight to it and marks where you are', () => {
     render(<SportBar current="baseball" />);
     const links = screen.getAllByRole('link');
-    expect(links.map((l) => l.textContent)).toEqual(['Home', 'Football', 'Basketball', 'Baseball', 'Hockey', 'Soccer']);
+    expect(links.map((l) => l.textContent)).toEqual(['Home', 'Football', 'Basketball', 'Baseball', 'Hockey', 'Soccer', 'Tennis', 'Golf']);
     expect(links[3]).toHaveAttribute('href', '/lenses/sports/baseball');
     expect(links.filter((l) => l.getAttribute('aria-current')).map((l) => l.textContent)).toEqual(['Baseball']);
   });
@@ -58,7 +61,7 @@ describe('moving between sports', () => {
     h.params = { sport: 'curling' };
     const v = show(<SportRoute />);
     expect(screen.getByRole('heading', { name: /isn’t here yet/ })).toBeInTheDocument();
-    expect(within(screen.getByRole('navigation', { name: 'Pick a sport' })).getAllByRole('link')).toHaveLength(5);
+    expect(within(screen.getByRole('navigation', { name: 'Pick a sport' })).getAllByRole('link')).toHaveLength(7);
     v.unmount();
     h.params = { sport: 'baseball', view: ['nonsense'] };
     show(<SportRoute />);
@@ -134,8 +137,9 @@ describe('baseball', () => {
 describe('a sport whose own pages aren’t built yet', () => {
   it('shows real scores without a link to a game page that doesn’t exist', async () => {
     const b = board('nba-board-final', 'nba');
-    replies['sport-board'] = () => ok({ ...b, sport: 'hockey', league: 'nhl', events: b.events.map((e) => ({ ...e, sport: 'hockey', league: 'nhl', detail: null })) });
-    show(<SimpleBoard sport={sportById('hockey')!} league="nhl" date={null} />);
+    const lacrosse = { ...sportById('hockey')!, id: 'lacrosse', name: 'Lacrosse', leagues: [{ id: 'pll', name: 'PLL' }], Row: SimpleRow, Board: SimpleBoard, Game: undefined };
+    replies['sport-board'] = () => ok({ ...b, sport: 'lacrosse', league: 'pll', events: b.events.map((e) => ({ ...e, sport: 'lacrosse', league: 'pll', detail: null })) });
+    show(<SimpleBoard sport={lacrosse} league="pll" date={null} />);
     expect(await screen.findByText('96')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /game page/ })).toBeNull();
   });
@@ -248,9 +252,45 @@ describe('sports home', () => {
     expect(await screen.findByText('3 live')).toBeInTheDocument();
     expect(screen.getByText(/^Next: /)).toBeInTheDocument();
     expect(screen.getByText('Scores unavailable')).toBeInTheDocument();
-    expect((await screen.findAllByRole('table')).length).toBe(2);
+    const order = within(await screen.findByRole('region', { name: 'Tuesday, December 22' }));
+    expect(order.getAllByRole('listitem').length).toBe(2);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Basketball is live now');
     expect(screen.getByText(/Missing right now because ESPN didn’t answer: NHL/)).toBeInTheDocument();
     expect(calls('today')).toHaveLength(0);
+  });
+
+  it('pictures the game you point at, but never changes under a tap', async () => {
+    h.auth = { isAuthenticated: false, isLoading: false };
+    replies['sport-catalog'] = () => ok(now);
+    const events = board('nba-board-final', 'nba').events;
+    replies['all-scores'] = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [], groups: [{ sport: 'basketball', league: 'nba', leagueName: 'NBA', events }] });
+    const { container } = show(<SportsHome />);
+    const order = within(await screen.findByRole('region', { name: 'Tuesday, December 22' }));
+    const second = order.getAllByRole('listitem')[1].querySelector('a')!;
+    const chosen = () => container.querySelector('.hm-feature strong')!.textContent;
+    const start = chosen();
+    const point = (pointerType: string) => { const e = new MouseEvent('pointerover', { bubbles: true }); Object.defineProperty(e, 'pointerType', { value: pointerType }); fireEvent(second, e); };
+    point('touch');
+    expect(chosen()).toBe(start);
+    point('mouse');
+    expect(chosen()).not.toBe(start);
+    expect(second).toHaveAttribute('data-on');
+  });
+
+  it('leaves no empty room under a game that has not started, and keeps the room once a started one is shown', async () => {
+    h.auth = { isAuthenticated: false, isLoading: false };
+    replies['sport-catalog'] = () => ok(now);
+    const [a, b] = board('nba-board-final', 'nba').events;
+    replies['all-scores'] = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [], groups: [{ sport: 'basketball', league: 'nba', leagueName: 'NBA', events: [{ ...a, state: 'scheduled' }, b] }] });
+    const { container } = show(<SportsHome />);
+    const links = within(await screen.findByRole('region', { name: 'Tuesday, December 22' })).getAllByRole('listitem').map((li) => li.querySelector('a')!);
+    const point = (el: Element) => { const e = new MouseEvent('pointerover', { bubbles: true }); Object.defineProperty(e, 'pointerType', { value: 'mouse' }); fireEvent(el, e); };
+    const feature = () => container.querySelector('.hm-feature')!;
+    expect(feature()).not.toHaveAttribute('data-room');
+    point(links[1]);
+    expect(feature()).toHaveAttribute('data-room');
+    point(links[0]);
+    expect(feature()).toHaveAttribute('data-room');
   });
 
   it('asks who you follow until you follow someone', async () => {
@@ -259,13 +299,86 @@ describe('sports home', () => {
     expect(await screen.findByRole('heading', { name: 'Who do you follow?' })).toBeInTheDocument();
   });
 
-  it('draws each followed game the way its own sport keeps score, and offers to match an old follow', async () => {
+  it('lists who you follow with how each stands, and offers to match an old follow', async () => {
+    const nba = board('nba-board-final', 'nba').events[1] as SportEvent;
+    const knicks = { id: 'a', name: nba.home.name, league: 'nba', teamId: nba.home.id };
     replies['sport-catalog'] = () => ok(now);
-    replies['team-list'] = () => ok({ teams: [{ id: 'a', name: 'New York Knicks', league: 'nba', teamId: '18' }, { id: 'b', name: 'my sox', league: 'mlb' }] });
-    replies.today = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [], next: [], follows: [], unmatched: [{ id: 'b', name: 'my sox', league: 'mlb' }], events: [board('nba-board-final', 'nba').events[1], board('mlb-board-final', 'mlb').events[0]] });
+    replies['team-list'] = () => ok({ teams: [knicks, { id: 'c', name: 'Calgary Flames', league: 'nhl', teamId: '3' }, { id: 'b', name: 'my sox', league: 'mlb' }] });
+    replies.today = () => ok({ date: '2026-12-22', tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', failed: [{ league: 'nhl', name: 'NHL' }], next: [], follows: [], unmatched: [{ id: 'b', name: 'my sox', league: 'mlb' }], events: [nba] });
     show(<SportsHome />);
-    const tables = await screen.findAllByRole('table');
-    expect(tables.map((t) => within(t).getAllByRole('columnheader').at(-1)?.textContent)).toEqual(['Total', 'E']);
-    expect(screen.getByText(/my sox/)).toBeInTheDocument();
+    const mine = within(await screen.findByRole('region', { name: 'Your teams' }));
+    expect(await mine.findByRole('link', { name: sideLine(nba, String(nba.home.id)) })).toHaveAttribute('href', expect.stringContaining(String(nba.id)));
+    expect(mine.getByRole('link', { name: nba.home.name })).toBeInTheDocument();
+    expect(mine.getByText('ESPN didn’t answer')).toBeInTheDocument();
+    expect(mine.getByText(/my sox/)).toBeInTheDocument();
+  });
+
+  it('lights only the stands with play today, and still opens every sport when ESPN is down', async () => {
+    replies['sport-catalog'] = () => ok(now);
+    const v = show(<SportsHome />);
+    await screen.findByText('3 live');
+    expect([...new Set([...v.container.querySelectorAll('.hm-lights')].map((el) => el.getAttribute('data-stand')))]).toEqual(['basketball']);
+    v.unmount();
+    delete replies['sport-catalog'];
+    const w = show(<SportsHome />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'The scores aren’t loading' })).toBeInTheDocument();
+    expect(w.container.querySelectorAll('.hm-lights')).toHaveLength(0);
+    expect(within(screen.getByRole('navigation', { name: 'Pick a sport' })).getAllByRole('link')).toHaveLength(7);
+  });
+
+  it('shows stories, winning runs and the week ahead, and names what ESPN left out', async () => {
+    const game = { ...board('nba-board-final', 'nba').events[0], state: 'scheduled', start: '2026-12-26T00:00:00Z' } as SportEvent;
+    const story = (n: number) => ({ sport: 'basketball', league: 'nba', leagueName: 'NBA', headline: `Story ${n}`, about: 'What happened.', url: `https://www.espn.com/${n}`, at: new Date(Date.now() - n * 600_000).toISOString(), photo: { url: 'https://a.espncdn.com/photo/x.jpg', width: 1296, height: 729, alt: null, credit: 'A. Photographer', drawn: false } });
+    const team = (id: string, name: string) => ({ id, name, short: name, abbrev: null, logo: null });
+    replies['front-page'] = () => ok({
+      tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', stories: [1, 2, 3, 4].map(story), failed: [{ sport: 'hockey', league: 'nhl', name: 'NHL', part: 'runs' }],
+      runs: [{ sport: 'basketball', league: 'nba', leagueName: 'NBA', wins: 9, record: '21-8', team: team('2', 'Boston Celtics') }], week: { days: [{ date: '2026-12-26', events: [game] }, { date: '2026-12-27', events: [] }] },
+    });
+    show(<SportsHome />);
+    expect(await screen.findByRole('link', { name: /Story 1/ })).toHaveAttribute('href', 'https://www.espn.com/1');
+    expect(screen.getByText('10 minutes ago')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Boston Celtics.*9 wins in a row/ })).toHaveAttribute('href', '/lenses/sports/basketball/team/2?league=nba');
+    expect(screen.getByText(/Missing NHL, which ESPN didn’t answer for/)).toBeInTheDocument();
+    const week = within(screen.getByRole('region', { name: 'The week ahead' }));
+    expect(week.getByRole('heading', { name: /Saturday/ })).toBeInTheDocument();
+    expect(week.getByText('No games')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Make your picks' })).toHaveAttribute('href', '/lenses/sports?view=picks');
+  });
+
+  it('says so when the stories don’t load, and tries again', async () => {
+    show(<SportsHome />);
+    const line = await screen.findByText(/Stories and the week ahead didn’t load/);
+    replies['front-page'] = () => ok({ tz: 'UTC', fetchedAt: '2026-12-22T17:00:00Z', stories: null, runs: [], week: { days: [] }, failed: [] });
+    fireEvent.click(within(line).getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText(/ESPN didn’t answer for stories/)).toBeInTheDocument();
+  });
+});
+
+describe('what the front page says', () => {
+  const sport = (name: string, o: Partial<SportNow>) => ({ id: name.toLowerCase(), name, live: 0, today: 0, nextStart: null, ...o }) as SportNow;
+  it('makes its headline from what is really on', () => {
+    expect(headline([sport('Football', { today: 4 }), sport('Basketball', { today: 25 })])).toBe('Football and basketball are on today');
+    expect(headline([sport('Football', { today: 4 }), sport('Hockey', { live: 1, today: 2 })])).toBe('Hockey is live now');
+    expect(headline([1, 2, 3, 4].map((n) => sport(`S${n}`, { today: n })))).toBe('Four sports are on today');
+    expect(headline([])).toBe('Every sport, one place');
+  });
+
+  it('puts your games first, then live ones, and lets no league fill the list', () => {
+    const e = (id: string, league: string, state: string, hour: number) => ({ id, league, state, start: `2026-12-23T${hour}:00:00Z` }) as unknown as SportEvent;
+    const groups = [
+      { events: [e('a', 'nba', 'scheduled', 18), e('b', 'nba', 'scheduled', 19), e('c', 'nba', 'final', 11), e('mine', 'nba', 'scheduled', 22)] },
+      { events: [e('x', 'nfl', 'live', 17), e('y', 'nfl', 'scheduled', 20)] },
+    ].map((g) => ({ ...g, league: g.events[0].league })) as unknown as AllScoresResult['groups'];
+    expect(runningOrder(groups, (g) => g.id === 'mine', 4).map((g) => g.id)).toEqual(['mine', 'x', 'a', 'y']);
+  });
+
+  it('never dresses both teams in the same colour', () => {
+    const side = (color: string, alt: string | null) => ({ color, alt }) as never;
+    const wear = (a: [string, string | null], b: [string, string | null]) => pairColors(side(...a), side(...b));
+    expect(wear(['c8102e', 'ffffff'], ['ce1141', null])).toEqual(['ffffff', 'ce1141']);
+    expect(wear(['c8102e', 'cc1030'], ['ce1141', '000000'])).toEqual(['c8102e', '000000']);
+    expect(wear(['c8102e', null], ['ce1141', null])).toEqual([null, 'ce1141']);
+    // Dark green and navy are near each other as numbers, but nobody mixes up the Packers and the Bears.
+    expect(wear(['204e32', 'ffb612'], ['0b1c3a', 'e64100'])).toEqual(['204e32', '0b1c3a']);
   });
 });
