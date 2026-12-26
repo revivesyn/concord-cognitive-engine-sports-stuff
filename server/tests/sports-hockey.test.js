@@ -106,6 +106,16 @@ describe("the hockey game page", () => {
     assert.deepEqual(p.stars.map((s) => s.side).length, 3);
   });
 
+  it("a penalty ESPN hasn't named yet is just a minor penalty, not its placeholder", async () => {
+    // For its first minute or so every new penalty arrives like this, seen live on 2026-12-26.
+    const raw = fx("nhl-summary-shootout"), play = raw.plays.find((p) => p.type?.penaltyMinutes);
+    Object.assign(play.type, { id: "143", text: "Penalty Shot Infraction", abbreviation: "Closing Hand on the Puck" });
+    assert.equal((await pageOf(raw)).penalties[0].call, "Minor penalty");
+    delete play.type.penaltyType;
+    clearExternalFetchCache(); clearEspnCache();
+    assert.equal((await pageOf(raw)).penalties[0].call, "Penalty");
+  });
+
   it("play by play carries goals, shots and penalties, and no betting lines", async () => {
     const raw = fx("nhl-summary-shootout");
     raw.pickcenter = [{ details: "NSH -1.5", spread: -1.5 }];

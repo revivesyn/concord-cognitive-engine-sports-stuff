@@ -95,6 +95,10 @@ function withPowerPlays(raw) {
   }) } };
 }
 
+/** A new penalty is sent as this until the referee's call is in, usually about a minute later. No finished game has one. */
+const UNNAMED = "Penalty Shot Infraction";
+const callOf = (type) => (type.text !== UNNAMED ? type.text : type.penaltyType ? `${type.penaltyType} penalty` : "Penalty");
+
 const player = (p, total) => ({ id: p.athlete?.id ? String(p.athlete.id) : null, name: p.athlete?.displayName || null, total: num(total) });
 
 export function eventDetail(raw, event) {
@@ -132,7 +136,7 @@ export function eventDetail(raw, event) {
     penalties: all.filter((p) => p.type?.penaltyMinutes).map((p) => {
       const [by, on] = p.participants || [];
       return {
-        id: String(p.id), ...when(p), side: sideOf(p.team), name: by?.athlete?.displayName || null, call: p.type.text,
+        id: String(p.id), ...when(p), side: sideOf(p.team), name: by?.athlete?.displayName || null, call: callOf(p.type),
         on: on?.athlete?.displayName || null, minutes: num(p.type.penaltyMinutes), kind: p.type.penaltyType || null,
       };
     }),
