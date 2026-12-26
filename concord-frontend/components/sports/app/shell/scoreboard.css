@@ -273,6 +273,7 @@ a.sb-side { position: relative; z-index: 1; } a.sb-side:hover .sb-team { text-de
 .sb-spotmarks { position: absolute; left: calc(100% - .35rem); top: -.3rem; display: inline-flex; gap: .15rem; }
 .sb-squad { display: grid; } .sb-squad li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .4rem; align-items: baseline; padding: .3rem .2rem; border-bottom: 1px solid var(--lk-line); }
 .sb-minutes { max-height: 34rem; overflow-y: auto; }
+.sb-minutes li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: .5rem; padding: .55rem .25rem; border-bottom: 1px solid color-mix(in srgb, var(--lk-line) 75%, transparent); color: var(--lk-text-muted); }
 
 /* tennis and golf: people rather than teams */
 .sb-navs { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1.5rem; } .sb-navs .sb-sections { max-width: 100%; }

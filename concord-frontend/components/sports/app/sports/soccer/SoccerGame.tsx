@@ -63,14 +63,33 @@ function Shootout({ page }: { page: SoccerPage }) {
   );
 }
 
+const Minutes = ({ list }: { list: SoccerPage['commentary'] }) => (
+  <ol className="sb-minutes">
+    {[...list].reverse().map((c) => <li key={c.id}><span className="sb-num sb-muted">{c.minute}</span><span className="min-w-0">{c.text}</span></li>)}
+  </ol>
+);
+
+/** A match can go a long way before its first goal, card or substitution. Until then, what ESPN last wrote. */
+const isQuiet = (page: SoccerPage) => page.event.state === 'live' && !page.timeline.length && !page.shootout.length && page.commentary.length > 0;
+const LATEST = 8;
+
+function Quiet({ page }: { page: SoccerPage }) {
+  if (!isQuiet(page)) return null;
+  return (
+    <section className="sb-panel sb-sheet space-y-2">
+      <h2 className="sb-h2">The match</h2>
+      <p className="sb-muted text-sm">No goals, cards or substitutions yet.</p>
+      <Minutes list={page.commentary.slice(-LATEST)} />
+    </section>
+  );
+}
+
 function Commentary({ page }: { page: SoccerPage }) {
-  if (!page.commentary.length) return null;
+  if (!page.commentary.length || (isQuiet(page) && page.commentary.length <= LATEST)) return null;
   return (
     <details className="sb-drive">
       <summary><h2 className="sb-h2">Minute by minute</h2><span className="sb-muted">{page.commentary.length} entries, latest first</span></summary>
-      <ol className="sb-plays sb-minutes">
-        {[...page.commentary].reverse().map((c) => <li key={c.id}><span className="sb-num sb-muted">{c.minute}</span><span className="min-w-0">{c.text}</span></li>)}
-      </ol>
+      <Minutes list={page.commentary} />
     </details>
   );
 }
@@ -81,7 +100,7 @@ export function SoccerGame(props: GamePageProps) {
       {(page) => (
         <>
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div className="min-w-0 space-y-6"><Shootout page={page} /><Timeline page={page} /></div>
+            <div className="min-w-0 space-y-6"><Shootout page={page} /><Timeline page={page} /><Quiet page={page} /></div>
             <TeamStats event={page.event} stats={page.teamStats} />
           </div>
           <Lineups page={page} />

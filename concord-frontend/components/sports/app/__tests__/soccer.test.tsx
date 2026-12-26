@@ -97,6 +97,26 @@ describe('the soccer match page', () => {
     expect(text(kicks[3])).toContain('Eberechi Eze missed');
   });
 
+  it('gives the latest minutes until something happens', async () => {
+    const page = await gamePage<SoccerPage>('soccer-summary-red', 'eng.1');
+    const commentary = Array.from({ length: 12 }, (_, i) => ({ id: String(i), minute: `${i}'`, text: `Corner number ${i}.` }));
+    const quiet = { ...page, event: { ...page.event, state: 'live' as const }, timeline: [], shootout: [], commentary };
+    await showGame(quiet);
+    const match = screen.getByRole('heading', { name: 'The match' }).closest('section')!;
+    expect(text(match)).toContain('No goals, cards or substitutions yet.');
+    const items = within(match).getAllByRole('listitem');
+    expect(items).toHaveLength(8);
+    expect(text(items[0])).toBe("11'Corner number 11.");
+    // The plays table hides its second column on a phone, which here is the words themselves.
+    for (const list of document.querySelectorAll('.sb-minutes')) expect(list.classList.contains('sb-plays')).toBe(false);
+  });
+
+  it("doesn't say the match is quiet before it starts", async () => {
+    const page = await gamePage<SoccerPage>('soccer-summary-red', 'eng.1');
+    await showGame({ ...page, event: { ...page.event, state: 'scheduled' }, timeline: [], shootout: [], commentary: [{ id: '0', minute: null, text: 'Lineups are announced.' }] });
+    expect(screen.queryByRole('heading', { name: 'The match' })).toBeNull();
+  });
+
   it('shows only the score when ESPN has nothing more', async () => {
     const page = await gamePage<SoccerPage>('soccer-summary-red', 'eng.1');
     await showGame({ ...page, timeline: [], lineups: { away: null, home: null }, teamStats: [], shootout: [], commentary: [] });
