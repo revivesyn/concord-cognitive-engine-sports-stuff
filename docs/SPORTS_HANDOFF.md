@@ -20,7 +20,8 @@ Every sport below has its own scoreboard and event pages, checked against real E
 
 Those checks were on finished and upcoming events. These need a game in progress:
 - **Football:** checked through two whole games, final scores included: a college bowl on 2026-12-23 and an NFL game, Texans at Eagles, on 2026-12-25. Score, clock, possession, down, goal to go, red zone, timeouts, last play, kickoffs, touchdowns, turnovers and halftime all matched ESPN, usually within 25 seconds. ESPN's timeout count is wrong after halftime in college (it never goes back to three), so college timeouts show in the first half only. The NFL's do go back to three, so they show through the fourth quarter. Not yet watched: overtime, where no timeouts are shown.
-- **Hockey and soccer:** the clock, power plays and stoppage time. The next NHL and Premier League games are on 2026-12-26.
+- **Soccer:** checked on 2026-12-26 through three whole Premier League matches, plus four more after full time. Score, minute, stoppage time, halftime, goals and scorers, an own goal, cards, substitutions, line-ups and team stats all matched ESPN, usually within 25 seconds. Not yet watched live: a red card, a penalty, extra time and a shootout.
+- **Hockey:** the clock and power plays. The next NHL games are on 2026-12-26.
 - **Tennis and golf:** a match or round in progress. Both start again in January 2027.
 
 ## What ESPN doesn't send
