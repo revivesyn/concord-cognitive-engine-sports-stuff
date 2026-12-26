@@ -81,6 +81,13 @@ describe('the hockey game page', () => {
     expect(within(plays).getAllByRole('listitem').length).toBeGreaterThan(30);
   });
 
+  it('a fight is with someone, a trip is on them', async () => {
+    const p = gamePage<HockeyPage>('nhl-summary-shootout', 'nhl'), one = { ...p.penalties[0], name: 'Lars Eller', on: 'Zemgus Girgensons' };
+    await open({ ...p, penalties: [{ ...one, id: 'a', call: 'Fighting' }, { ...one, id: 'b', call: 'Tripping' }] });
+    expect(section('Penalties')).toHaveTextContent('Lars Eller: Fighting with Zemgus Girgensons');
+    expect(section('Penalties')).toHaveTextContent('Lars Eller: Tripping on Zemgus Girgensons');
+  });
+
   it('says so in the opening minutes, when nothing but a faceoff has happened', async () => {
     const p = gamePage<HockeyPage>('nhl-summary-shootout', 'nhl');
     await open({ ...p, plays: p.plays.filter((x) => x.kind === 'other').slice(0, 2) });

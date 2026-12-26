@@ -74,7 +74,7 @@ function Penalties({ page }: { page: HockeyPage }) {
           <li key={p.id}>
             <span className="sb-num sb-muted">{at(p)}</span>
             <span className="sb-num">{abbrev(page, p.side)}</span>
-            <span className="min-w-0">{p.name || 'Team penalty'}: {p.call}{p.on && <span className="sb-muted"> on {p.on}</span>}</span>
+            <span className="min-w-0">{p.name || 'Team penalty'}: {p.call}{p.on && <span className="sb-muted"> {p.call === 'Fighting' ? 'with' : 'on'} {p.on}</span>}</span>
             <span className="sb-num">{p.minutes != null && `${p.minutes} min`}</span>
           </li>
         ))}
