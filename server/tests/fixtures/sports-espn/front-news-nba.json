@@ -1,0 +1,420 @@
+{
+ "articles": [
+  {
+   "id": 50861617,
+   "type": "Story",
+   "headline": "NBA Power Rankings: The holiday wish list for every team",
+   "description": "What does your favorite team have on its wish list this holiday season? Our NBA Insiders cover it in this week's Power Rankings.",
+   "byline": "NBA Insiders",
+   "published": "2026-12-23T12:16:27Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/nba/story/_/id/50861617/nba-power-rankings-holiday-wish-list-every-team"
+    }
+   },
+   "categories": [],
+   "images": [
+    {
+     "type": "header",
+     "name": "NBA Power Rankings 12-23 [608x342]",
+     "alt": "NBA Power Rankings 12-23",
+     "credit": "ESPN Illustration",
+     "width": 608,
+     "height": 342,
+     "url": "https://a.espncdn.com/photo/2026/1222/nba_power_rankings_26_12_23_16x9_608x342.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "Stephen A.: Knicks spent too much time celebrating instead of preparing",
+     "caption": "Stephen A.: Knicks spent too much time celebrating instead of preparing ",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1222/ss_20261222_111511291_3803158680/ss_20261222_111511291_3803158680.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50859833,
+   "type": "Story",
+   "headline": "Why Philly embraced LeBron -- and how it compares to L.A.",
+   "description": "Philly's embrace of LeBron James has been immediate -- a stark contrast to his lukewarm relationship to L.A.",
+   "byline": "Dave McMenamin and Kris Rhim",
+   "published": "2026-12-23T12:22:15Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/nba/story/_/id/50859833/why-philly-embraced-lebron-how-compares-la"
+    }
+   },
+   "categories": [],
+   "images": [
+    {
+     "type": "header",
+     "name": "LeBron Philly lede [608x342]",
+     "caption": "LeBron James' $3.9M salary makes him the seventh-highest paid player on the Philadelphia 76ers. He is averaging 17.7 points per game on 51.2% shooting (40.1% from 3), 6.5 rebounds and a team-high 6.4 assists.",
+     "credit": "Mitchell Leff/Getty Images",
+     "width": 608,
+     "height": 342,
+     "url": "https://a.espncdn.com/photo/2026/1222/r1763281_608x342_16-9.jpg"
+    },
+    {
+     "type": "header",
+     "name": "King James Lakers [608x342]",
+     "caption": "James led the Los Angeles Lakers to six playoff appearances in eight seasons, including a title in 2020.",
+     "credit": "Mark J. Terrill/AP Photo",
+     "width": 608,
+     "height": 342,
+     "url": "https://a.espncdn.com/photo/2026/1222/r1763287_608x342_16-9.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "LeBron becomes oldest player in 76ers history with a triple-double",
+     "caption": "LeBron becomes oldest player in 76ers history with a triple-double",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1125/29aad2ac15c9433b9c1994f58f4a2fc11183/29aad2ac15c9433b9c1994f58f4a2fc11183.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50865327,
+   "type": "Preview",
+   "headline": "Los Angeles faces Golden State, aims to break home losing streak",
+   "description": "Golden State Warriors (15-14, 10th in the Western Conference) vs. Los Angeles Clippers (5-23, 14th in the Western Conference)",
+   "published": "2026-12-23T07:43:36Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "http://www.espn.com/nba/preview?gameId=401910186"
+    }
+   },
+   "categories": [],
+   "images": [
+    {
+     "type": "stitcher",
+     "name": "espn.applewatch.awayhome.1",
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.applewatch.homeaway.1",
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.applewatch.homeaway.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.awayhome.16x9.1",
+     "width": 308,
+     "height": 173,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.awayhome.16x9.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.homeaway.16x9.1",
+     "width": 308,
+     "height": 173,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.homeaway.16x9.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.awayhome.1x1.1",
+     "width": 308,
+     "height": 308,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.awayhome.1x1.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.homeaway.1x1.1",
+     "width": 308,
+     "height": 308,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.homeaway.1x1.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.awayhome.5x2.1",
+     "width": 308,
+     "height": 124,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.awayhome.5x2.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.homeaway.5x2.1",
+     "width": 308,
+     "height": 124,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.homeaway.5x2.1"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.awayhome.16x9.2",
+     "width": 628,
+     "height": 353,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.awayhome.16x9.2"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.homeaway.16x9.2",
+     "width": 628,
+     "height": 353,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.homeaway.16x9.2"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.awayhome.5x2.2",
+     "width": 628,
+     "height": 251,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.awayhome.5x2.2"
+    },
+    {
+     "type": "stitcher",
+     "name": "espn.all.homeaway.5x2.2",
+     "width": 628,
+     "height": 251,
+     "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401910186.png?templateId=espn.all.homeaway.5x2.2"
+    }
+   ]
+  },
+  {
+   "id": 50865072,
+   "type": "Media",
+   "headline": "Dallas Mavericks vs. Golden State Warriors: Game Highlights",
+   "description": "Dallas Mavericks vs. Golden State Warriors: Game Highlights",
+   "published": "2026-12-23T06:04:10Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/video/clip/_/id/50865072/game-highlights"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "fantasy"
+    },
+    {
+     "type": "topic",
+     "description": "nba highlight"
+    }
+   ],
+   "images": [
+    {
+     "name": "Dallas Mavericks vs. Golden State Warriors: Game Highlights",
+     "alt": "",
+     "caption": "Dallas Mavericks vs. Golden State Warriors: Game Highlights",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1223/e87cfd93-9b57-42f9-98ee-6fcda657a8c6/e87cfd93-9b57-42f9-98ee-6fcda657a8c6.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50862295,
+   "type": "HeadlineNews",
+   "headline": "Bucks fire GM Jon Horst in wake of suspension over Gary Trent Jr. deal",
+   "description": "The Bucks have fired general manager Jon Horst in the wake of his suspension by the NBA for a deal that intended to circumvent the salary cap.",
+   "byline": "Jamal Collier",
+   "published": "2026-12-23T13:09:07Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/nba/story/_/id/50862295/bucks-fire-gm-horst-wake-suspension-trent-deal"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "news"
+    }
+   ],
+   "images": [
+    {
+     "type": "header",
+     "name": "Jon Horst [600x400]",
+     "credit": "Photo by Stacy Revere/Getty Images",
+     "width": 600,
+     "height": 400,
+     "url": "https://a.espncdn.com/photo/2024/0125/r1282026_600x400_3-2.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "Windy: Bucks facing brutal future after cap circumvention punishment",
+     "caption": "Windy: Bucks facing brutal future after cap circumvention punishment ",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1222/ss_20261222_164349551_38036381011/ss_20261222_164349551_38036381011.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50862122,
+   "type": "HeadlineNews",
+   "headline": "76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
+   "description": "The 76ers, who were already going to be without Joel Embiid, have now ruled LeBron James out for Wednesday night's game against the Rockets.",
+   "byline": "Kris Rhim",
+   "published": "2026-12-22T23:14:31Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/nba/story/_/id/50862122/76ers-already-embiid-rule-lebron-vs-rockets"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "news"
+    }
+   ],
+   "images": [
+    {
+     "type": "header",
+     "name": "LeBron James [600x400]",
+     "alt": "LeBron James #23 and Joel Embiid #21 of the Philadelphia 76ers confer against the Chicago Bulls during the first half at United Center on November 08, 2026 in Chicago, Illinois.",
+     "caption": "LeBron James and Joel Embiid have both missed four games already this season.",
+     "credit": "Michael Reaves/Getty Images",
+     "width": 600,
+     "height": 400,
+     "url": "https://a.espncdn.com/photo/2026/1124/r1750731_600x400_3-2.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "Philadelphia 76ers vs. Charlotte Hornets: Game Highlights",
+     "caption": "Philadelphia 76ers vs. Charlotte Hornets: Game Highlights",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1222/fd5c6d26-b604-4515-a862-f156f7071923/fd5c6d26-b604-4515-a862-f156f7071923.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50862104,
+   "type": "HeadlineNews",
+   "headline": "NBA owners unanimously approve Las Vegas expansion team",
+   "description": "The NBA board of governors voted unanimously to award an expansion team in Las Vegas to Walmart heiress Nancy Walton Laurie and her husband, Bill Laurie, for what sources said is $10.5 billion.",
+   "published": "2026-12-23T11:40:40Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/nba/story/_/id/50862104/nba-owners-unanimously-approve-las-vegas-expansion-team"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "news"
+    }
+   ],
+   "images": [
+    {
+     "type": "header",
+     "name": "NBA logo [600x400]",
+     "credit": "Photo by Erica Denhoff/Icon Sportswire",
+     "width": 600,
+     "height": 400,
+     "url": "https://a.espncdn.com/photo/2026/1025/r1736092_600x400_3-2.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "How NBA expansion teams Las Vegas and Seattle will build their rosters",
+     "caption": "How NBA expansion teams Las Vegas and Seattle will build their rosters",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1217/ss_20261217_173230496_3795245/ss_20261217_173230496_3795245.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50859105,
+   "type": "Story",
+   "headline": "Fantasy basketball: Karabell on where Cooper Flagg will be drafted next season",
+   "description": "Eric Karabell empties out the notebook with all that he's noticing around the NBA and what it means for fantasy.",
+   "byline": "Eric Karabell",
+   "published": "2026-12-22T17:58:08Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/fantasy/basketball/story/_/id/50859105/fantasy-basketball-trends-nba-2026-2027"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "news - fantasy"
+    },
+    {
+     "type": "topic",
+     "description": "news - fantasy basketball"
+    },
+    {
+     "type": "topic",
+     "description": "news - nba"
+    }
+   ],
+   "images": [
+    {
+     "type": "header",
+     "name": "Cooper Flagg [1296x729]",
+     "alt": "Cooper Flagg #32 of the Dallas Mavericks dribbles the ball during the second half against the Philadelphia 76ers at Xfinity Mobile Arena on December 17, 2026 in Philadelphia, Pennsylvania.",
+     "caption": "Cooper Flagg's rise in Year 2 has put him near the very top of the league in fantasy PPG.",
+     "credit": "Emilee Chinn/Getty Images",
+     "width": 1296,
+     "height": 729,
+     "url": "https://a.espncdn.com/photo/2026/1222/r1763272_1296x729_16-9.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "Cooper Flagg rocks the rim with jam",
+     "caption": "Cooper Flagg slams it home with authority",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/3c6a6b69-318b-4432-bd04-122684497415/3c6a6b69-318b-4432-bd04-122684497415.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50853637,
+   "type": "Story",
+   "headline": "Fantasy adds, NBA bets to make for Tuesday: Murray-Boyles, McCain lead streamers",
+   "description": "Eric Moody breaks down Tuesday's NBA slate, highlighting the fantasy streamers to add and bets to make.",
+   "byline": "Eric Moody",
+   "published": "2026-12-22T18:04:07Z",
+   "premium": false,
+   "links": {
+    "web": {
+     "href": "https://www.espn.com/fantasy/basketball/story/_/id/50853637/fantasy-basketball-tips-nba-betting-picks-today"
+    }
+   },
+   "categories": [
+    {
+     "type": "topic",
+     "description": "news - fantasy"
+    },
+    {
+     "type": "topic",
+     "description": "news - fantasy basketball"
+    },
+    {
+     "type": "topic",
+     "description": "news - nba"
+    }
+   ],
+   "images": [
+    {
+     "type": "header",
+     "name": "Collin Murray-Boyles [1296x729]",
+     "caption": "Collin Murray-Boyles has been an all-around producer for the Toronto Raptors lately.",
+     "credit": "Photo by Bailey McLean/Getty Images)",
+     "width": 1296,
+     "height": 729,
+     "url": "https://a.espncdn.com/photo/2026/1222/r1763221_1296x729_16-9.jpg"
+    },
+    {
+     "type": "Media",
+     "name": "Cooper Flagg puts up 48 points to power Mavs past Bulls",
+     "caption": "Cooper Flagg puts up 48 points to power Mavs past Bulls",
+     "width": 576,
+     "height": 324,
+     "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/ss_20261219_222324947_3799222/ss_20261219_222324947_3799222.jpg"
+    }
+   ]
+  }
+ ]
+}

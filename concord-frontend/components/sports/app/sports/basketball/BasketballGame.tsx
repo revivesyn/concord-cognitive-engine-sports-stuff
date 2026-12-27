@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { GamePage } from '../GamePage';
 import type { GamePageProps } from '../registry';
 import { StatTable } from '../../shared/game-parts';
-import { BasketballLine } from './BasketballRow';
+import { PeriodLine } from '../../shared/PeriodLine';
+import { TeamStats } from '../../shared/TeamStats';
 import type { BasketballPage, BasketballPlay } from './types';
 
 function Plays({ page }: { page: BasketballPage }) {
@@ -18,6 +19,7 @@ function Plays({ page }: { page: BasketballPage }) {
         <h2 className="sb-h2">Play by play</h2>
         <label className="sb-check"><input type="checkbox" checked={scoringOnly} onChange={(e) => { setScoringOnly(e.target.checked); setShown(30); }} /> Baskets only</label>
       </div>
+      {list.length === 0 && <p className="sb-muted">No baskets yet.</p>}
       <ol className="sb-plays">
         {list.slice(0, shown).map((p) => (
           <li key={p.id} className={p.scoring ? 'sb-scored' : undefined}>
@@ -61,18 +63,10 @@ export function BasketballGame(props: GamePageProps) {
     <GamePage<BasketballPage> {...props}>
       {(page) => (
         <>
-          <section className="sb-panel sb-sheet"><h2 className="sr-only">Score by period</h2><BasketballLine event={page.event} /></section>
+          <section className="sb-panel sb-sheet"><h2 className="sr-only">Score by period</h2><PeriodLine event={page.event} /></section>
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <BoxScore page={page} />
-            {page.teamStats.length > 0 && (
-              <section>
-                <table className="sb-compare">
-                  <caption className="sb-h2">Team stats</caption>
-                  <thead><tr><th scope="col">{page.event.away.abbrev}</th><th scope="col"><span className="sr-only">Stat</span></th><th scope="col">{page.event.home.abbrev}</th></tr></thead>
-                  <tbody>{page.teamStats.map((s) => <tr key={s.label}><td>{s.away}</td><th scope="row">{s.label}</th><td>{s.home}</td></tr>)}</tbody>
-                </table>
-              </section>
-            )}
+            <TeamStats event={page.event} stats={page.teamStats} />
           </div>
           <Plays page={page} />
         </>

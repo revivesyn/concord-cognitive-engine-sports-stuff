@@ -1,0 +1,215 @@
+{
+ "leagues": [
+  {
+   "id": "46",
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendar": [
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-23T08:00Z",
+    "2026-12-25T08:00Z",
+    "2026-12-26T08:00Z",
+    "2026-12-27T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2026-12-31T08:00Z",
+    "2027-01-01T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-03T08:00Z",
+    "2027-01-04T08:00Z"
+   ]
+  }
+ ],
+ "day": {
+  "date": "2026-12-22"
+ },
+ "season": {
+  "type": 2,
+  "year": 2027
+ },
+ "events": [
+  {
+   "id": "401910169",
+   "date": "2026-12-23T00:00Z",
+   "name": "Toronto Raptors at Washington Wizards",
+   "shortName": "TOR @ WSH",
+   "status": {
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final"
+    },
+    "period": 4,
+    "displayClock": "0.0"
+   },
+   "competitions": [
+    {
+     "id": "401910169",
+     "date": "2026-12-23T00:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "id": "1823",
+      "fullName": "Capital One Arena",
+      "address": {
+       "city": "Washington",
+       "state": "DC"
+      },
+      "indoor": true
+     },
+     "broadcast": "",
+     "notes": [],
+     "competitors": [
+      {
+       "id": "27",
+       "homeAway": "home",
+       "score": "109",
+       "winner": true,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-19"
+        }
+       ],
+       "team": {
+        "id": "27",
+        "location": "Washington",
+        "name": "Wizards",
+        "abbreviation": "WSH",
+        "displayName": "Washington Wizards",
+        "shortDisplayName": "Wizards",
+        "color": "e31837",
+        "alternateColor": "002b5c",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png"
+       }
+      },
+      {
+       "id": "28",
+       "homeAway": "away",
+       "score": "102",
+       "winner": false,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-17"
+        }
+       ],
+       "team": {
+        "id": "28",
+        "location": "Toronto",
+        "name": "Raptors",
+        "abbreviation": "TOR",
+        "displayName": "Toronto Raptors",
+        "shortDisplayName": "Raptors",
+        "color": "d91244",
+        "alternateColor": "000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401910170",
+   "date": "2026-12-23T01:00Z",
+   "name": "Detroit Pistons at Oklahoma City Thunder",
+   "shortName": "DET @ OKC",
+   "status": {
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final"
+    },
+    "period": 4,
+    "displayClock": "0.0"
+   },
+   "competitions": [
+    {
+     "id": "401910170",
+     "date": "2026-12-23T01:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "id": "2559",
+      "fullName": "Paycom Center",
+      "address": {
+       "city": "Oklahoma City",
+       "state": "OK"
+      },
+      "indoor": true
+     },
+     "broadcast": "NBC",
+     "notes": [],
+     "competitors": [
+      {
+       "id": "25",
+       "homeAway": "home",
+       "score": "117",
+       "winner": false,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "15-14"
+        }
+       ],
+       "team": {
+        "id": "25",
+        "location": "Oklahoma City",
+        "name": "Thunder",
+        "abbreviation": "OKC",
+        "displayName": "Oklahoma City Thunder",
+        "shortDisplayName": "Thunder",
+        "color": "007ac1",
+        "alternateColor": "ef3b24",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
+       }
+      },
+      {
+       "id": "8",
+       "homeAway": "away",
+       "score": "127",
+       "winner": true,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "17-12"
+        }
+       ],
+       "team": {
+        "id": "8",
+        "location": "Detroit",
+        "name": "Pistons",
+        "abbreviation": "DET",
+        "displayName": "Detroit Pistons",
+        "shortDisplayName": "Pistons",
+        "color": "1d428a",
+        "alternateColor": "c8102e",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

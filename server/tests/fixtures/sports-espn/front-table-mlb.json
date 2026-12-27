@@ -1,0 +1,313 @@
+{
+ "season": {
+  "year": 2027,
+  "startDate": "2027-02-18T08:00Z",
+  "endDate": "2027-12-11T07:59Z",
+  "displayName": "2027"
+ },
+ "children": [
+  {
+   "name": "National League",
+   "standings": {
+    "season": 2026,
+    "seasonDisplayName": "2026",
+    "entries": [
+     {
+      "team": {
+       "id": "8",
+       "location": "Milwaukee",
+       "name": "Brewers",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Brewers",
+       "shortDisplayName": "Brewers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/mil.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 59,
+        "displayValue": "59"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 5,
+        "displayValue": "W5"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 103,
+        "displayValue": "103"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "103-59",
+        "summary": "103-59"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "19",
+       "location": "Los Angeles",
+       "name": "Dodgers",
+       "abbreviation": "LAD",
+       "displayName": "Los Angeles Dodgers",
+       "shortDisplayName": "Dodgers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/lad.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 62,
+        "displayValue": "62"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 3,
+        "displayValue": "W3"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 100,
+        "displayValue": "100"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "100-62",
+        "summary": "100-62"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "18",
+       "location": "Houston",
+       "name": "Astros",
+       "abbreviation": "HOU",
+       "displayName": "Houston Astros",
+       "shortDisplayName": "Astros",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/hou.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 81,
+        "displayValue": "81"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 2,
+        "displayValue": "W2"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 81,
+        "displayValue": "81"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "81-81",
+        "summary": "81-81"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "12",
+       "location": "Seattle",
+       "name": "Mariners",
+       "abbreviation": "SEA",
+       "displayName": "Seattle Mariners",
+       "shortDisplayName": "Mariners",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sea.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 86,
+        "displayValue": "86"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 2,
+        "displayValue": "W2"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 76,
+        "displayValue": "76"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "76-86",
+        "summary": "76-86"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "25",
+       "location": "San Diego",
+       "name": "Padres",
+       "abbreviation": "SD",
+       "displayName": "San Diego Padres",
+       "shortDisplayName": "Padres",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sd.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 71,
+        "displayValue": "71"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": 2,
+        "displayValue": "W2"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 91,
+        "displayValue": "91"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "91-71",
+        "summary": "91-71"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "26",
+       "location": "San Francisco",
+       "name": "Giants",
+       "abbreviation": "SF",
+       "displayName": "San Francisco Giants",
+       "shortDisplayName": "Giants",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sf.png",
+         "width": 500,
+         "height": 500,
+         "alt": "",
+         "rel": [
+          "full",
+          "default"
+         ],
+         "lastUpdated": "2024-07-01T17:48Z"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "losses",
+        "type": "losses",
+        "value": 97,
+        "displayValue": "97"
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "value": -5,
+        "displayValue": "L5"
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "value": 65,
+        "displayValue": "65"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "65-97",
+        "summary": "65-97"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

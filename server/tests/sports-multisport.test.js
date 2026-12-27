@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import registerSportsActions from "../domains/sports.js";
 import { clearExternalFetchCache } from "../lib/external-fetch.js";
-import { clearEspnCache } from "../lib/sports/espn-client.js";
+import { clearEspnCache, readSchedule } from "../lib/sports/espn-client.js";
 import { listSports, getSport, findLeague, registerSport, unregisterSport } from "../lib/sports/registry.js";
 import { __setPublicFetchTestTransport } from "../lib/public-fetch.js";
 
@@ -55,8 +55,8 @@ beforeEach(() => {
 });
 
 describe("sports registry", () => {
-  it("lists the five sports ready for the bar, and finds a league's sport", () => {
-    assert.deepEqual(listSports().map((s) => s.id), ["football", "basketball", "baseball", "hockey", "soccer"]);
+  it("lists every sport in the bar, and finds a league's sport", () => {
+    assert.deepEqual(listSports().map((s) => s.id), ["football", "basketball", "baseball", "hockey", "soccer", "tennis", "golf"]);
     assert.equal(findLeague("nba").sport.id, "basketball");
     assert.equal(findLeague("eng.1").sport.id, "soccer");
     assert.equal(findLeague("../../evil"), null);
@@ -374,7 +374,7 @@ describe("today", () => {
 describe("signed-out visitors", () => {
   it("can read public scores and nothing personal, and the frontend's list agrees", () => {
     const open = [...SPECS].filter(([, s]) => s.guestRead).map(([n]) => n).sort();
-    assert.deepEqual(open, ["all-scores", "espn-teams", "sport-board", "sport-catalog", "sport-event", "sport-player", "sport-team"]);
+    assert.deepEqual(open, ["all-scores", "espn-teams", "front-page", "pickem-board", "sport-board", "sport-catalog", "sport-event", "sport-player", "sport-ranking", "sport-season", "sport-team"]);
     const mirror = readFileSync(new URL("../../concord-frontend/lib/guest-constants.ts", import.meta.url), "utf8");
     assert.deepEqual([...mirror.matchAll(/'sports\.([a-z-]+)'/g)].map((m) => m[1]).sort(), open);
   });
@@ -417,6 +417,66 @@ describe("sport-catalog out of season", () => {
     const mlb = r.result.sports.find((s) => s.id === "baseball");
     assert.equal(mlb.today, 0);
     assert.match(mlb.nextStart, /^2027-02-19/);
+  });
+});
+
+describe("sport-catalog in the morning", () => {
+  // Until mid-morning ESPN's plain scoreboard is still last night's.
+  const lastNight = { ...fx("nba-board-final"), day: { date: "2026-12-22" }, leagues: [{ calendarIsWhitelist: true, calendar: ["2026-12-22T08:00Z", "2026-12-23T08:00Z", "2026-12-25T08:00Z"] }] };
+  const tonight = { ...lastNight, day: { date: "2026-12-23" }, events: fx("nba-board-pre").events.map((e) => ({ ...e, date: "2026-12-24T00:30Z", competitions: e.competitions.map((c) => ({ ...c, date: "2026-12-24T00:30Z" })) })) };
+  const nothing = { events: [], day: { date: "2026-12-23" }, leagues: [{ calendarIsWhitelist: true, calendar: ["2026-12-22T08:00Z", "2026-12-26T08:00Z"] }] };
+  it("counts tonight's games while ESPN is still showing last night's, and finds the next day with games", async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-23T13:00:00Z") });
+    espn([[/basketball\/nba\/scoreboard\?dates=20261223/, tonight], [/basketball\/nba\/scoreboard/, lastNight], [/hockey\/nhl\/scoreboard/, nothing]]);
+    const r = await call("sport-catalog", anon, { counts: true, tz: "America/New_York" });
+    const by = Object.fromEntries(r.result.sports.map((s) => [s.id, s]));
+    assert.equal(by.basketball.today, tonight.events.length);
+    assert.equal(by.basketball.nextStart, "2026-12-24T00:30:00.000Z");
+    assert.equal(by.hockey.today, 0);
+    assert.match(by.hockey.nextStart, /^2026-12-26/);
+  });
+});
+
+describe("the player pictured for a side", () => {
+  const pro = (sport, state, over = {}) => ({ sport: { id: sport }, state, c: { team: { id: "7" }, ...over } });
+  const star = async ({ sport, state, c }, comp = {}) => (await import("../lib/sports/stars.js")).starOf(c, comp, sport, state);
+  const who = (id, team = "7") => ({ id, shortName: `P. ${id}`, team: { id: team }, headshot: `https://a.espncdn.com/i/headshots/x/${id}.png` });
+  const board = (name, displayValue, athlete) => ({ name, leaders: [{ displayValue, athlete, team: athlete.team }] });
+  it("says season figures before a game and the game's own after it starts", async () => {
+    const c = { leaders: [board("points", "25.1", who("1"))] };
+    assert.deepEqual(await star(pro("basketball", "scheduled", c)), { id: "1", name: "P. 1", photo: "https://a.espncdn.com/i/headshots/x/1.png", line: "25.1 points a game" });
+    assert.equal((await star(pro("basketball", "live", { leaders: [board("points", "1", who("1"))] }))).line, "1 point");
+    assert.equal((await star(pro("hockey", "scheduled", { leaders: [board("points", "44", who("2"))] }))).line, "44 points this season");
+    // Hockey team schedules send one object here, not a list; it must not take the whole league down.
+    assert.equal(await star(pro("hockey", "scheduled", { leaders: board("rating", "2.2", who("2")) })), null);
+    assert.equal((await star(pro("football", "scheduled", { leaders: [board("passingLeader", "241/355, 2852 YDS, 19 TD", who("3"))] }))).line, "2,852 passing yards this season");
+  });
+  it("fills in the yards ESPN leaves blank, and never reads them out of the completions", async () => {
+    // Texans at Eagles, 2026-12-25: a passer on minus six was sent as "1/2, YDS" with a value of -6.
+    const blank = (value) => ({ leaders: [{ name: "passingYards", leaders: [{ displayValue: "1/2, YDS", value, athlete: who("4") }] }] });
+    assert.equal((await star(pro("football", "live"), blank(-6))).line, "-6 passing yards");
+    assert.equal(await star(pro("football", "live"), blank(undefined)), null);
+  });
+  it("never gives a side the other side's player", async () => {
+    const comp = { leaders: [board("passingYards", "21/31, 215 YDS", who("4", "9")), board("rushingYards", "25 CAR, 143 YDS", who("5", "7"))] };
+    assert.equal((await star(pro("football", "final"), comp)).line, "143 rushing yards");
+    assert.equal(await star(pro("baseball", "final", { leaders: [board("MLBRating", "2-4, HR", who("6", "9"))] })), null);
+  });
+  it("has the starting pitcher before a ballgame, nobody where ESPN names nobody, and only ESPN's own pictures", async () => {
+    assert.equal((await star(pro("baseball", "scheduled", { probables: [{ name: "probableStartingPitcher", athlete: who("8") }] }))).line, "Starting pitcher");
+    assert.equal(await star(pro("soccer", "scheduled", { leaders: [board("goals", "9", who("1"))] })), null);
+    assert.equal(await star(pro("basketball", "scheduled")), null);
+    assert.equal((await star(pro("basketball", "scheduled", { leaders: [board("points", "9", { ...who("1"), headshot: "https://elsewhere.example/x.png" })] }))).photo, null);
+  });
+});
+
+describe("a followed team's next game", () => {
+  it("asks for soccer fixtures by name, since the plain schedule holds only results", async () => {
+    espn([]);
+    await readSchedule(findLeague("eng.1"), "359");
+    await readSchedule(findLeague("nhl"), "7");
+    assert.match(urls[0], /teams\/359\/schedule\?fixture=true$/);
+    assert.match(urls[1], /teams\/7\/schedule$/);
   });
 });
 
