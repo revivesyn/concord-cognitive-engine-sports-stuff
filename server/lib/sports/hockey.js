@@ -104,9 +104,10 @@ const player = (p, total) => ({ id: p.athlete?.id ? String(p.athlete.id) : null,
 export function eventDetail(raw, event) {
   const sideOf = sideFinder(event);
   const playoffs = seasonPart(raw.header || {}) === PLAYOFFS;
-  const when = (p) => ({ period: label(num(p.period?.number) || 1, playoffs), clock: p.clock?.displayValue || null });
-  const all = (raw.plays || []).filter((p) => p.text);
   const inShootout = (p) => p.period?.displayValue === "SO" || (!playoffs && num(p.period?.number) >= 5);
+  // A shootout has no clock. ESPN sends 0:00 for every shot in it.
+  const when = (p) => ({ period: label(num(p.period?.number) || 1, playoffs), clock: inShootout(p) ? null : p.clock?.displayValue || null });
+  const all = (raw.plays || []).filter((p) => p.text);
   const score = (p) => ({ away: num(p.awayScore), home: num(p.homeScore) });
 
   const box = { away: null, home: null };

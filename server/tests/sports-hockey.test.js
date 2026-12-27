@@ -116,6 +116,14 @@ describe("the hockey game page", () => {
     assert.equal((await pageOf(raw)).penalties[0].call, "Penalty");
   });
 
+  it("a shot in the shootout has no time, because a shootout has no clock", async () => {
+    const p = await pageOf(fx("nhl-summary-shootout"));
+    const so = p.plays.filter((x) => x.period === "SO");
+    assert.ok(so.length > 0);
+    assert.deepEqual([...new Set(so.map((x) => x.clock))], [null]);
+    assert.ok(p.plays.some((x) => x.period === "OT" && x.clock));
+  });
+
   it("play by play carries goals, shots and penalties, and no betting lines", async () => {
     const raw = fx("nhl-summary-shootout");
     raw.pickcenter = [{ details: "NSH -1.5", spread: -1.5 }];
